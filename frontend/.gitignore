@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Vite cache
+.vite/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build logs and local utility files
+build-log.txt
+create-transparent-logo.js
+extract-logo-color.js
+public/color-test.html
+public/create-footer-logo.html
+public/logo-transparency-tool.html
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

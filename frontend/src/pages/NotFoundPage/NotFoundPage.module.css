@@ -1,0 +1,49 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface);
+  padding: var(--space-6);
+}
+
+.content {
+  text-align: center;
+  max-width: 480px;
+}
+
+.code {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-brand-purple);
+  line-height: 1;
+  margin-bottom: var(--space-4);
+}
+
+.heading {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-3);
+}
+
+.message {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+}
+
+.link {
+  display: inline-block;
+  background-color: var(--color-brand-purple);
+  color: var(--color-text-on-primary);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.link:hover {
+  background-color: var(--color-brand-purple-dark);
+  color: var(--color-text-on-primary);
+  box-shadow: var(--shadow-purple);
+}

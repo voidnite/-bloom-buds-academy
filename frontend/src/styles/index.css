@@ -1,0 +1,282 @@
+/* ─── Global styles for Bloom Buds Academy ────────────────────────────────────
+   Design tokens live here as CSS custom properties.
+   Component-specific styles should live in a .css file beside the component,
+   imported directly in that component's .jsx file.
+─────────────────────────────────────────────────────────────────────────────── */
+
+/* ─── Reset ────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Design tokens ────────────────────────────────────────────────────────── */
+:root {
+  /* ── Official Bloom Buds Academy Brand Colours ─────────────────────────── */
+  /* Primary purple (from new official logo) */
+  --color-brand-purple:      #3C0B66;    /* deep purple - matches logo wordmark */
+  --color-brand-purple-dark: #3C0B66;    /* deep purple - same as primary */
+  --color-brand-purple-light: #6B3FA0;   /* lighter tint for hover states */
+  
+  /* Accent gold/yellow (from new official logo) */
+  --color-brand-gold:        #F5A623;    /* warm yellow/gold - matches logo tagline badge */
+  --color-brand-gold-dark:   #E09615;    /* darker gold for hover */
+  --color-brand-gold-light:  #F8C054;    /* lighter gold tint */
+  
+  /* Neutrals */
+  --color-white:             #FFFFFF;
+  --color-lavender:          #F6F1FB;    /* soft lavender for section backgrounds */
+  --color-dark-text:         #29243A;    /* dark purple-tinted text */
+  
+  /* Extended palette for UI elements */
+  --color-grey-50:    #F9FAFB;
+  --color-grey-100:   #F3F4F6;
+  --color-grey-200:   #E5E7EB;
+  --color-grey-300:   #D1D5DB;
+  --color-grey-400:   #9CA3AF;
+  --color-grey-500:   #6B7280;
+  --color-grey-600:   #4B5563;
+  --color-grey-700:   #374151;
+  --color-grey-800:   #1F2937;
+
+  /* ── Semantic aliases ───────────────────────────────────────────────────── */
+  --color-primary:          var(--color-brand-purple);
+  --color-primary-dark:     var(--color-brand-purple-dark);
+  --color-primary-light:    var(--color-lavender);
+  
+  --color-accent:           var(--color-brand-gold);
+  --color-accent-dark:      var(--color-brand-gold-dark);
+  --color-accent-light:     var(--color-brand-gold-light);
+
+  --color-text:             var(--color-dark-text);
+  --color-text-muted:       var(--color-grey-500);
+  --color-text-on-primary:  var(--color-white);
+  --color-text-on-accent:   var(--color-dark-text);
+
+  --color-background:       var(--color-white);
+  --color-surface:          var(--color-lavender);
+  --color-border:           var(--color-grey-200);
+
+  --color-success:  #22C55E;
+  --color-warning:  var(--color-brand-gold);
+  --color-error:    #EF4444;
+
+  /* ── Typography ─────────────────────────────────────────────────────────── */
+  /* Nunito for headings (rounded, friendly, premium-educational look) */
+  /* Inter for body copy (highly readable at all sizes) */
+  --font-heading: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  --font-size-xs:   0.75rem;    /* 12px */
+  --font-size-sm:   0.875rem;   /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-lg:   1.125rem;   /* 18px */
+  --font-size-xl:   1.25rem;    /* 20px */
+  --font-size-2xl:  1.5rem;     /* 24px */
+  --font-size-3xl:  1.875rem;   /* 30px */
+  --font-size-4xl:  2.25rem;    /* 36px */
+  --font-size-5xl:  3rem;       /* 48px */
+
+  --font-weight-normal:    400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+  --line-height-tight:  1.25;
+  --line-height-snug:   1.375;
+  --line-height-base:   1.5;
+  --line-height-relaxed: 1.625;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide:   0.025em;
+
+  /* ── Spacing scale (multiples of 4 px) ──────────────────────────────────── */
+  --space-1:  0.25rem;   /*  4px */
+  --space-2:  0.5rem;    /*  8px */
+  --space-3:  0.75rem;   /* 12px */
+  --space-4:  1rem;      /* 16px */
+  --space-5:  1.25rem;   /* 20px */
+  --space-6:  1.5rem;    /* 24px */
+  --space-8:  2rem;      /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+  --space-24: 6rem;      /* 96px */
+
+  /* ── Border radius ──────────────────────────────────────────────────────── */
+  --radius-sm:   0.25rem;   /*  4px */
+  --radius-md:   0.5rem;    /*  8px */
+  --radius-lg:   0.75rem;   /* 12px */
+  --radius-xl:   1rem;      /* 16px */
+  --radius-2xl:  1.5rem;    /* 24px */
+  --radius-full: 9999px;
+
+  /* ── Shadows ────────────────────────────────────────────────────────────── */
+  --shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+  --shadow-purple: 0 4px 14px 0 rgb(130 81 184 / 0.25);  /* brand purple shadow */
+  --shadow-gold:   0 4px 14px 0 rgb(245 197 66 / 0.25);  /* brand gold shadow */
+
+  /* ── Transitions ────────────────────────────────────────────────────────── */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* ── Layout ─────────────────────────────────────────────────────────────── */
+  --max-width-sm:   640px;
+  --max-width-md:   768px;
+  --max-width-lg:   1024px;
+  --max-width-xl:   1280px;
+  --max-width-2xl:  1440px;
+  --container-pad:  var(--space-6);   /* horizontal padding on the page container */
+}
+
+/* ─── Base styles ──────────────────────────────────────────────────────────── */
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip; /* clip (not hidden) — never becomes a scroll container, so no second scrollbar */
+  width: 100%;
+}
+
+#root {
+  width: 100%;
+  overflow-x: clip; /* clip (not hidden) — preserves single main-page scrollbar */
+}
+
+/* ─── Typography defaults ──────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+p {
+  line-height: var(--line-height-relaxed);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ─── Focus ring ───────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Utility: visually hidden (accessible) ───────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ─── Utility: page container ──────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-width-xl);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (max-width: 479px) {
+  .container {
+    padding-inline: var(--space-3);
+  }
+}
+
+
+
+
+/* SPACE RESERVED FOR THE FIXED HEADER */
+
+body {
+  padding-top: 112px;
+}
+
+@media (max-width: 1279px) {
+  body {
+    padding-top: 90px;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-top: 76px;
+  }
+}
+
+
+/* ─── Scroll-reveal — sections opt in via [data-reveal] ────────────────────── */
+/* Transform/opacity only, so the animation never shifts layout.               */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,328 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   AboutPage — Who We Are / Mission / Vision / Teaching Philosophy
+
+   Built on the global design tokens (brand purple, gold, lavender, white)
+   and the shared Card component. Section backgrounds alternate lavender and
+   white, matching the rhythm of the homepage.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.page {
+  width: 100%;
+  overflow-x: clip; /* clip (not hidden) — keeps a single main page scrollbar */
+}
+
+/* ─── Shared typography ──────────────────────────────────────────────────── */
+
+.pageTitle,
+.cardHeading,
+.philosophyHeading {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+  line-height: var(--line-height-tight);
+}
+
+.pageTitle {
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--space-6);
+}
+
+.cardHeading,
+.philosophyHeading {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-3);
+}
+
+/* ─── Who We Are ───────────────────────────────────────────────────────────── */
+
+.whoWeAre {
+  background: linear-gradient(135deg, var(--color-lavender) 0%, var(--color-white) 100%);
+  padding: var(--space-16) 0;
+}
+
+.whoInner {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.whoBadge {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-light) 100%);
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-purple);
+}
+
+.whoText {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.whoText p {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ─── Mission & Vision cards ───────────────────────────────────────────────── */
+
+.missionVision {
+  padding: var(--space-16) 0;
+  background-color: var(--color-white);
+}
+
+.mvGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-8);
+  max-width: 1040px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.missionCard {
+  border-top: 6px solid var(--color-brand-gold);
+}
+
+.missionCard .mvIcon {
+  background: linear-gradient(135deg, var(--color-brand-gold) 0%, var(--color-brand-gold-light) 100%);
+  color: var(--color-dark-text);
+}
+
+.visionCard {
+  background: linear-gradient(135deg, #3C0B66 0%, #68409A 100%);
+  border-color: transparent;
+  box-shadow: 0 12px 32px rgba(60, 11, 102, 0.3);
+}
+
+.visionHeading {
+  color: var(--color-white);
+}
+
+.visionText {
+  color: #FFFFFF; /* pure white paragraph text on the purple Vision card */
+}
+
+.visionIcon {
+  background: linear-gradient(135deg, var(--color-brand-gold) 0%, var(--color-brand-gold-light) 100%);
+  color: var(--color-dark-text);
+}
+
+.mvIcon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-5);
+  background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-light) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-purple);
+}
+
+.cardText {
+  font-size: var(--font-size-lg);
+  color: var(--color-text); /* dark brand text — strong contrast on white cards */
+  line-height: var(--line-height-relaxed);
+}
+
+/* Vision paragraph must stay pure white before and during hover:
+   scoped override outranks the .cardText base colour above */
+.visionCard .cardText {
+  color: #FFFFFF;
+}
+
+/* ─── Teaching Philosophy ──────────────────────────────────────────────────── */
+
+.philosophy {
+  padding: var(--space-16) 0;
+  background-color: var(--color-lavender);
+}
+
+.philosophyCard {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border-left: 6px solid var(--color-brand-gold);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10);
+  box-shadow: var(--shadow-lg);
+}
+
+.philosophyIcon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-5);
+  background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-light) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-purple);
+}
+
+.philosophyText {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ─── Hover treatments (consistent across Mission, Vision, Philosophy) ────────
+   Base states above remain fully readable without hover; these only enhance. */
+
+.missionCard,
+.visionCard,
+.philosophyCard {
+  transition:
+    background-color 0.35s ease,
+    background-image 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.cardHeading,
+.cardText,
+.philosophyHeading,
+.philosophyText {
+  transition: color 0.35s ease;
+}
+
+.mvIcon,
+.philosophyIcon {
+  transition: background-color 0.35s ease, background-image 0.35s ease, color 0.35s ease;
+}
+
+/* Mission — white/gold card slides to brand purple */
+.missionCard:hover {
+  background: linear-gradient(135deg, #3C0B66 0%, #68409A 100%);
+  border-color: transparent;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(60, 11, 102, 0.35);
+}
+
+.missionCard:hover .cardHeading {
+  color: var(--color-brand-gold);
+}
+
+.missionCard:hover .cardText {
+  color: var(--color-white);
+}
+
+.missionCard:hover .mvIcon {
+  background: linear-gradient(135deg, var(--color-brand-gold) 0%, var(--color-brand-gold-light) 100%);
+  color: var(--color-dark-text);
+}
+
+/* Vision — deepens its purple, heading turns gold, text stays white */
+.visionCard:hover {
+  background: linear-gradient(135deg, #2F0A52 0%, #5A2F8C 100%);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(60, 11, 102, 0.45);
+}
+
+.visionCard:hover .visionHeading {
+  color: var(--color-brand-gold);
+}
+
+.visionCard:hover .mvIcon {
+  background: linear-gradient(135deg, var(--color-brand-gold) 0%, var(--color-brand-gold-light) 100%);
+  color: var(--color-dark-text);
+}
+
+/* Philosophy — white/gold card slides to brand purple */
+.philosophyCard:hover {
+  background: linear-gradient(135deg, #3C0B66 0%, #68409A 100%);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(60, 11, 102, 0.35);
+}
+
+.philosophyCard:hover .philosophyHeading {
+  color: var(--color-brand-gold);
+}
+
+.philosophyCard:hover .philosophyText {
+  color: var(--color-white);
+}
+
+.philosophyCard:hover .philosophyIcon {
+  background: linear-gradient(135deg, var(--color-brand-gold) 0%, var(--color-brand-gold-light) 100%);
+  color: var(--color-dark-text);
+}
+
+/* Reduced motion — colours still transition-free readable, no lift */
+@media (prefers-reduced-motion: reduce) {
+  .missionCard,
+  .visionCard,
+  .philosophyCard,
+  .cardHeading,
+  .cardText,
+  .philosophyHeading,
+  .philosophyText,
+  .mvIcon,
+  .philosophyIcon {
+    transition: none;
+  }
+
+  .missionCard:hover,
+  .visionCard:hover,
+  .philosophyCard:hover {
+    transform: none;
+  }
+}
+
+/* ─── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 991px) {
+  .pageTitle {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .whoWeAre,
+  .missionVision,
+  .philosophy {
+    padding: var(--space-10) 0;
+  }
+
+  .pageTitle {
+    font-size: var(--font-size-2xl);
+  }
+
+  .cardHeading,
+  .philosophyHeading {
+    font-size: var(--font-size-xl);
+  }
+
+  .whoText p,
+  .cardText,
+  .philosophyText {
+    font-size: var(--font-size-base);
+  }
+
+  .philosophyCard {
+    padding: var(--space-6);
+    border-left-width: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whoBadge,
+  .mvIcon,
+  .philosophyIcon {
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,157 @@
+/* ─── Footer ────────────────────────────────────────────────────────────────── */
+.footer {
+  background-color: var(--color-brand-purple-dark);  /* #3C0B66 - deep purple */
+  color: var(--color-white);
+  padding: var(--space-16) 0 var(--space-8);
+}
+
+.container {
+  max-width: var(--max-width-2xl);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* ─── Top Section (4 columns) ───────────────────────────────────────────────── */
+.topSection {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ─── Brand Column ──────────────────────────────────────────────────────────── */
+.brandColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.brandStatement {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  line-height: var(--line-height-relaxed);
+}
+
+.brandSupporting {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.8);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ─── Links Columns ─────────────────────────────────────────────────────────── */
+.linksColumn,
+.contactColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.columnTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+
+.linksList,
+.contactList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footerLink {
+  font-size: var(--font-size-base);
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  display: inline-block;
+}
+
+.footerLink:hover {
+  color: var(--color-brand-gold);
+}
+
+/* ─── Contact Links ─────────────────────────────────────────────────────────── */
+.contactLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-base);
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.contactLink:hover {
+  color: var(--color-brand-gold);
+}
+
+/* ─── Social Links ──────────────────────────────────────────────────────────── */
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.socialIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  text-decoration: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.socialIcon:hover {
+  background-color: var(--color-brand-purple);
+  color: var(--color-white);
+}
+
+/* Pending social icons — visible and styled, but deliberately not clickable
+   until the client supplies the official Facebook/Instagram URLs. */
+.socialPending {
+  cursor: default;
+  opacity: 0.75;
+}
+
+/* ─── Bottom Section (Copyright) ────────────────────────────────────────────── */
+.bottomSection {
+  padding-top: var(--space-8);
+  text-align: center;
+}
+
+.copyright {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ─── Responsive Layout ─────────────────────────────────────────────────────── */
+@media (min-width: 640px) {
+  .topSection {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .topSection {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .topSection {
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  }
+}

@@ -1,0 +1,230 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ProgrammesPage — Our Programmes (Literacy, Mathematics, Science,
+   Curriculum Support)
+
+   Built on the global design tokens (brand purple, gold, lavender, white)
+   and the shared Card component, matching the About page's rhythm.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.page {
+  width: 100%;
+  overflow-x: clip; /* clip (not hidden) — keeps a single main page scrollbar */
+}
+
+/* ─── Page header ──────────────────────────────────────────────────────────── */
+
+.header {
+  background: linear-gradient(135deg, var(--color-lavender) 0%, var(--color-white) 100%);
+  padding: var(--space-16) 0;
+}
+
+.headerInner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pageTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-3);
+}
+
+.pageSubtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ─── Programme cards ───────────────────────────────────────────────────────── */
+
+.programmes {
+  padding: var(--space-16) 0;
+  background-color: var(--color-white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-8);
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+.programmeCard {
+  display: flex;
+  flex-direction: column;
+  border-top: 6px solid var(--color-brand-gold);
+}
+
+.illustration {
+  margin-bottom: var(--space-5);
+}
+
+.illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-3);
+}
+
+.cardDescription {
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ─── Literacy learning areas ──────────────────────────────────────────────── */
+
+.areasList {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.areaItem {
+  position: relative;
+  padding-left: var(--space-6);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  line-height: var(--line-height-relaxed);
+}
+
+.areaItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-brand-gold);
+}
+
+/* ─── Hover treatment — gentle lift, brand-colour transition ────────────────
+   Base states above stay fully readable without hover. */
+
+.programmeCard,
+.cardTitle,
+.cardDescription,
+.areaItem {
+  transition:
+    background-color 0.35s ease,
+    background-image 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.programmeCard:hover {
+  background: linear-gradient(135deg, #3C0B66 0%, #68409A 100%);
+  border-color: transparent;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(60, 11, 102, 0.35);
+}
+
+.programmeCard:hover .cardTitle {
+  color: var(--color-brand-gold);
+}
+
+.programmeCard:hover .cardDescription,
+.programmeCard:hover .areaItem {
+  color: var(--color-white);
+}
+
+.programmeCard:hover .areaItem::before {
+  background-color: var(--color-white);
+}
+
+/* ─── Per-card enquiry action ────────────────────────────────────────────────
+   margin-top: auto pins the button row to the bottom of every flex-column
+   card, so all four align consistently regardless of description length. */
+
+.enquiryAction {
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.enquiryAction .enquiryButton {
+  align-self: flex-start;
+}
+
+/* Gold resting state (secondary variant) slides to brand purple on hover */
+a.enquiryButton:hover,
+button.enquiryButton:hover {
+  background-color: var(--color-brand-purple);
+  color: var(--color-white);
+  box-shadow: var(--shadow-purple);
+}
+
+/* Keyboard focus affordance */
+.programmeCard:focus-visible {
+  outline: 3px solid var(--color-brand-gold);
+  outline-offset: 4px;
+}
+
+/* Reduced motion — colours remain, lift and transitions removed */
+@media (prefers-reduced-motion: reduce) {
+  .programmeCard,
+  .cardTitle,
+  .cardDescription,
+  .areaItem {
+    transition: none;
+  }
+
+  .programmeCard:hover {
+    transform: none;
+  }
+}
+
+/* ─── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 991px) {
+  .pageTitle {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .header,
+  .programmes {
+    padding: var(--space-10) 0;
+  }
+
+  .pageTitle {
+    font-size: var(--font-size-2xl);
+  }
+
+  .pageSubtitle,
+  .cardDescription,
+  .areaItem {
+    font-size: var(--font-size-base);
+  }
+
+  .cardTitle {
+    font-size: var(--font-size-xl);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

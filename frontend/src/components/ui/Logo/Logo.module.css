@@ -1,0 +1,60 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Logo Component — Bloom Buds Academy Official Brand Logo
+
+   The official logo image (1088 × 911 px natural) contains the artwork,
+   brand name and tagline as one complete image. It renders at its natural
+   proportions: width-driven, height auto, aspect ratio preserved.
+
+   Only responsive max-width constraints are applied so the logo never
+   overflows its container or the viewport. No fixed heights or shrinking.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3); /* separation between symbol and designed-name image */
+}
+
+.logoImage {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.link {
+  text-decoration: none;
+  display: inline-flex;
+  transition: opacity var(--transition-fast);
+}
+
+.link:hover {
+  opacity: 0.92;
+}
+
+/* ─── Size Variants ───────────────────────────────────────────────────────────
+   Sizes only choose how much horizontal room the logo may occupy.
+   Height is never constrained — it follows the image's natural ratio.
+   Responsive caps prevent screen overflow on any device.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Large — header logo */
+.lg .logoImage {
+  max-width: min(100%, 420px);
+}
+
+/* Extra Large — footer logo */
+.xl .logoImage {
+  max-width: 100%;
+}
+
+/* ─── Responsive Adjustments ────────────────────────────────────────────────── */
+
+/* Keep room for the hamburger toggle on mobile/tablet,
+   and never exceed the desktop cap */
+@media (max-width: 1023px) {
+  .lg .logoImage {
+    max-width: min(100%, 420px, calc(100vw - 110px));
+  }
+}

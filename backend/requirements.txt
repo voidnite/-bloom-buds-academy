@@ -1,0 +1,26 @@
+# ─── Core ──────────────────────────────────────────────────────────────────────
+Django>=4.2,<5.0
+djangorestframework>=3.15,<4.0
+
+# ─── Environment variable management ──────────────────────────────────────────
+python-decouple>=3.8
+
+# ─── CORS headers (allow React dev server to call the API) ────────────────────
+django-cors-headers>=4.3
+
+# ─── PostgreSQL database driver ───────────────────────────────────────────────
+# psycopg2-binary is used in development and on Render.
+# If you need to compile from source (some Linux hosts), replace with psycopg2.
+psycopg2-binary>=2.9
+
+# ─── Database URL parsing (Render provides DATABASE_URL automatically) ────────
+dj-database-url>=2.1
+
+# ─── JWT authentication (supports future admin dashboard) ─────────────────────
+djangorestframework-simplejwt>=5.3
+
+# ─── Static files (serve via Whitenoise on Render, no separate CDN needed) ────
+whitenoise>=6.7
+
+# ─── Production WSGI server ───────────────────────────────────────────────────
+gunicorn>=22.0

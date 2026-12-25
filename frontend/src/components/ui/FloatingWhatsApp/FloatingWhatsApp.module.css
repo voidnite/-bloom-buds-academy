@@ -1,0 +1,110 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Floating WhatsApp Button
+   
+   Fixed position button at bottom-right with pulse animation
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.floatingButton {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: var(--color-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  z-index: 1000;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.floatingButton:hover {
+  background-color: #22BF5B;
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+  animation: none;
+}
+
+.floatingButton:focus-visible {
+  outline: 3px solid var(--color-brand-gold);
+  outline-offset: 4px;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  right: 70px;
+  background-color: var(--color-dark-text);
+  color: var(--color-white);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 6px;
+  border-color: transparent transparent transparent var(--color-dark-text);
+}
+
+.floatingButton:hover .tooltip {
+  opacity: 1;
+}
+
+/* Gentle pulse animation */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4), 0 0 0 10px rgba(37, 211, 102, 0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .floatingButton {
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+  }
+  
+  .tooltip {
+    display: none; /* Hide tooltip on mobile to avoid covering content */
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floatingButton {
+    animation: none;
+  }
+  
+  .floatingButton:hover {
+    transform: none;
+  }
+  
+  .tooltip {
+    transition: none;
+  }
+}

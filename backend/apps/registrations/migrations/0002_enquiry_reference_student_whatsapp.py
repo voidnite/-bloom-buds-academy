@@ -21,8 +21,8 @@ class Migration(migrations.Migration):
             model_name='enquiry',
             name='reference',
             field=models.CharField(
-                blank=True, db_index=True, default='', editable=False,
-                max_length=20, unique=False, verbose_name='Registration reference',
+                blank=True, default='', editable=False,
+                max_length=20, verbose_name='Registration reference',
             ),
         ),
         migrations.AddField(

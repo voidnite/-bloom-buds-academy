@@ -63,7 +63,11 @@ BEGIN
         RAISE EXCEPTION 'Please enter the student''s full name.';
     END IF;
 
-    v_child_age := NULLIF(payload->>'child_age', '')::int;
+    v_child_age := CASE
+        WHEN payload->>'child_age' ~ '^\s*[0-9]+\s*$'
+            THEN (payload->>'child_age')::int
+        ELSE NULL
+    END;
     IF v_child_age IS NULL OR v_child_age < 2 OR v_child_age > 20 THEN
         RAISE EXCEPTION 'Child''s age must be between 2 and 20.';
     END IF;

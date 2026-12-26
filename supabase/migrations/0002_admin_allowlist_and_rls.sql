@@ -39,6 +39,12 @@ REVOKE ALL ON public.enquiries FROM anon;
 -- gated by the admin allowlist policies below (non-admin logins see nothing).
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.enquiries TO authenticated;
 
+-- Reference sequence: explicit grants so admin inserts through PostgREST can
+-- evaluate the table default and the guard trigger's nextval() reliably.
+-- (The public RPC runs as `postgres` and is unaffected by these grants.)
+-- anon receives nothing here: anonymous clients have no insert path at all.
+GRANT USAGE, SELECT ON SEQUENCE public.enquiries_reference_seq TO authenticated;
+
 -- ─── is_admin(): allowlist lookup used by every enquiry policy ───────────────
 CREATE OR REPLACE FUNCTION public.is_admin()
 RETURNS boolean

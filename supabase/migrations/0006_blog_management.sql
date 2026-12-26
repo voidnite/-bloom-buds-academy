@@ -40,6 +40,16 @@ CREATE INDEX IF NOT EXISTS blog_posts_updated_idx
     ON public.blog_posts (updated_at DESC);
 
 -- ─── Timestamps + publication transition ────────────────────────────────────
+-- Lifecycle rules:
+--   * updated_at is ALWAYS stamped (every insert and every update).
+--   * INSERT already published (status = 'published') and no published_at
+--     supplied → published_at is stamped automatically.
+--   * UPDATE draft → published (first publish or REPUBLISH after unpublish)
+--     → published_at is (re)stamped now.
+--   * UPDATE published → draft (unpublish) → published_at is deliberately
+--     left untouched: the RLS policy hides the row from every public path
+--     based on status alone, and the stored date is retained as history;
+--     republishing later refreshes it via the draft→published branch above.
 CREATE OR REPLACE FUNCTION public.set_blog_posts_timestamps()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -48,9 +58,17 @@ SET search_path = pg_catalog
 AS $$
 BEGIN
     NEW.updated_at := now();
-    IF TG_OP = 'UPDATE' AND OLD.status = 'draft' AND NEW.status = 'published' THEN
-        NEW.published_at := now();
+
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.status = 'published' AND NEW.published_at IS NULL THEN
+            NEW.published_at := now();
+        END IF;
+    ELSIF TG_OP = 'UPDATE' THEN
+        IF OLD.status = 'draft' AND NEW.status = 'published' THEN
+            NEW.published_at := now();
+        END IF;
     END IF;
+
     RETURN NEW;
 END;
 $$;

@@ -168,17 +168,34 @@ CREATE TRIGGER enquiries_guard_reference
 -- Call this after importing legacy rows so future sequence values never
 -- collide with imported references:
 --   SELECT public.resync_enquiries_reference_seq();
+-- Semantics (three-argument setval, no reference numbers skipped):
+--   * Highest imported reference REG-0040 → setval(seq, 40, true):
+--     the sequence regards 40 as already issued, so the next nextval()
+--     returns 41 and the guard trigger emits REG-0041.
+--   * No imported references at all → setval(seq, 1, false):
+--     the sequence regards nothing as issued, so the next nextval()
+--     returns 1 and the guard trigger emits REG-0001.
+--   * References beyond REG-9999 are fully supported: only the numeric
+--     suffix is compared (bigint arithmetic), and digit formatting/padding
+--     remains the trigger's exclusive job.
 CREATE OR REPLACE FUNCTION public.resync_enquiries_reference_seq()
 RETURNS void
 LANGUAGE sql
 SET search_path = pg_catalog, public
 AS $$
-    SELECT setval('public.enquiries_reference_seq',
-        GREATEST(
-            COALESCE((SELECT max((regexp_match(reference, '[0-9]+$'))[1]::bigint)
-                      FROM public.enquiries
-                      WHERE reference ~ '^REG-[0-9]+$'), 0) + 1,
-            1));
+    WITH m AS (
+        SELECT COALESCE(
+                   max((regexp_match(reference, '[0-9]+$'))[1]::bigint), 0
+               ) AS highest
+        FROM public.enquiries
+        WHERE reference ~ '^REG-[0-9]+$'
+    )
+    SELECT setval(
+               'public.enquiries_reference_seq',
+               CASE WHEN m.highest > 0 THEN m.highest ELSE 1 END,
+               m.highest > 0
+           )
+    FROM m;
 $$;
 
 -- Maintenance-only helper: EXECUTE is revoked from PUBLIC, anon AND

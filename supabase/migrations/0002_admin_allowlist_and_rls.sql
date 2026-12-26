@@ -42,8 +42,11 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.enquiries TO authenticated;
 -- Reference sequence: explicit grants so admin inserts through PostgREST can
 -- evaluate the table default and the guard trigger's nextval() reliably.
 -- (The public RPC runs as `postgres` and is unaffected by these grants.)
--- anon receives nothing here: anonymous clients have no insert path at all.
+-- anon gets nothing at all: no sequence privileges (below) and no execute
+-- grant on the reference builder (migration 0001), so anonymous clients
+-- cannot consume sequence numbers through any path.
 GRANT USAGE, SELECT ON SEQUENCE public.enquiries_reference_seq TO authenticated;
+REVOKE ALL ON SEQUENCE public.enquiries_reference_seq FROM anon;
 
 -- ─── is_admin(): allowlist lookup used by every enquiry policy ───────────────
 CREATE OR REPLACE FUNCTION public.is_admin()

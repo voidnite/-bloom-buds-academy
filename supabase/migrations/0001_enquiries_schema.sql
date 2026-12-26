@@ -19,14 +19,13 @@ CREATE SEQUENCE IF NOT EXISTS public.enquiries_reference_seq
 -- lpad alone would TRUNCATE sequence values of five digits or more, so the
 -- padded form is applied only while the number has fewer than four digits;
 -- longer numbers keep every digit (REG-10000, REG-10001, …). The sequence is
--- read exactly once per call (CTE) so no numbers are ever skipped. EXECUTE is
--- inherited through the default PUBLIC grant: authenticated admin inserts need
--- it to evaluate the table default, while anon gains nothing because its only
--- write path remains the vetted submit_enquiry RPC (migration 0003).
+-- read exactly once per call (CTE) so no numbers are ever skipped.
+-- VOLATILE is required, not STABLE: nextval() advances the sequence, which is
+-- a volatile side effect PostgreSQL must never reorder or optimise away.
 CREATE OR REPLACE FUNCTION public.next_enquiry_reference()
 RETURNS text
 LANGUAGE sql
-STABLE
+VOLATILE
 SET search_path = pg_catalog
 AS $$
     WITH v AS (
@@ -39,6 +38,16 @@ AS $$
            END
     FROM v;
 $$;
+
+-- ─── Reference builder permissions ──────────────────────────────────────────
+-- The default PUBLIC execute grant would let anonymous API callers invoke the
+-- helper directly through PostgREST and burn sequence numbers. Restrict it to
+-- the roles that legitimately evaluate the enquiries table default / guard
+-- trigger (authenticated admins) and the server-side service role; the public
+-- submission path executes it inside submit_enquiry() as owner `postgres`,
+-- which needs no grant. maintenance/SQL-editor use also runs as `postgres`.
+REVOKE ALL ON FUNCTION public.next_enquiry_reference() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.next_enquiry_reference() TO authenticated, service_role;
 
 -- ─── Enquiries table ────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS public.enquiries (
@@ -150,3 +159,9 @@ AS $$
                       WHERE reference ~ '^REG-[0-9]+$'), 0) + 1,
             1));
 $$;
+
+-- Maintenance-only helper: never exposed to anon (default PUBLIC grant
+-- revoked) or to authenticated clients; runnable by the service role and,
+-- implicitly, by `postgres` in the SQL Editor after data imports.
+REVOKE ALL ON FUNCTION public.resync_enquiries_reference_seq() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.resync_enquiries_reference_seq() TO service_role;

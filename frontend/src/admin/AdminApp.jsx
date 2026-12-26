@@ -6,6 +6,7 @@ import AdminShell from './AdminShell';
 import AdminOverview from './AdminOverview';
 import EnquiriesPage from './EnquiriesPage';
 import EnquiryCreatePage from './EnquiryCreatePage';
+import EnquiryTrashPage from './EnquiryTrashPage';
 import BlogListPage from './BlogListPage';
 import BlogEditorPage from './BlogEditorPage';
 import styles from './admin.module.css';
@@ -115,6 +116,7 @@ function AdminApp() {
         <Route index element={<AdminOverview />} />
         <Route path="enquiries" element={<EnquiriesPage />} />
         <Route path="enquiries/new" element={<EnquiryCreatePage />} />
+        <Route path="enquiries/trash" element={<EnquiryTrashPage />} />
         <Route path="enquiries/status/:status" element={<EnquiriesPage />} />
         <Route path="blog" element={<BlogListPage />} />
         <Route path="blog/new" element={<BlogEditorPage />} />

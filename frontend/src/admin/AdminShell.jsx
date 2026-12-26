@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Inbox, PlusCircle, Sparkles, PhoneCall,
-  GraduationCap, FileText, LogOut, Menu, X,
+  GraduationCap, FileText, LogOut, Menu, X, Trash2,
 } from 'lucide-react';
 import { BRAND } from '@/constants/brand';
 import styles from './admin.module.css';
@@ -28,6 +28,7 @@ const NAV_GROUPS = [
       { to: '/admin/enquiries', icon: Inbox, text: 'All Enquiries',
         active: (p) => p.startsWith('/admin/enquiries')
           && p !== '/admin/enquiries/new'
+          && p !== '/admin/enquiries/trash'
           && !p.startsWith('/admin/enquiries/status/') },
       { to: '/admin/enquiries/new', icon: PlusCircle, text: 'Add Enquiry',
         active: (p) => p === '/admin/enquiries/new' },
@@ -37,6 +38,8 @@ const NAV_GROUPS = [
         active: (p) => p === '/admin/enquiries/status/contacted' },
       { to: '/admin/enquiries/status/enrolled', icon: GraduationCap, text: 'Enrolled',
         active: (p) => p === '/admin/enquiries/status/enrolled' },
+      { to: '/admin/enquiries/trash', icon: Trash2, text: 'Trash',
+        active: (p) => p === '/admin/enquiries/trash' },
     ],
   },
   {

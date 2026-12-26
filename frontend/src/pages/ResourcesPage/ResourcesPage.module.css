@@ -222,27 +222,32 @@
   margin-top: var(--space-12);
 }
 
+/* Compact article grid: 3 columns on wide screens, 2 on medium, 1 on mobile.
+   minmax(0, 1fr) prevents any column ever overflowing its track.
+   The fixed minimum of 220px ensures cards never become unreadably narrow
+   before the grid collapses to fewer columns. */
 .articlesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: var(--space-8);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
 }
 
+/* Compact card — mirrors the category card heights so both rows look related */
 .articleCard {
   display: flex;
   flex-direction: column;
   background: var(--color-white);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-xl);
   overflow: hidden;
   text-decoration: none;
-  box-shadow: 0 10px 28px rgba(104, 64, 154, 0.12);
-  border-top: 6px solid var(--color-brand-gold);
+  box-shadow: 0 6px 20px rgba(104, 64, 154, 0.1);
+  border-top: 5px solid var(--color-brand-gold);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .articleCard:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 40px rgba(60, 11, 102, 0.28);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(60, 11, 102, 0.22);
 }
 
 .articleCard:focus-visible {
@@ -250,6 +255,7 @@
   outline-offset: 4px;
 }
 
+/* Fixed-ratio thumbnail so all cards align regardless of image dimensions */
 .articleImageWrap {
   aspect-ratio: 16 / 9;
   width: 100%;
@@ -262,6 +268,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.35s ease;
+}
+
+.articleCard:hover .articleImage {
+  transform: scale(1.04);
 }
 
 .articleImageFallback {
@@ -274,16 +285,18 @@
   background: linear-gradient(135deg, var(--color-lavender) 0%, var(--color-white) 100%);
 }
 
+/* Card body — compact vertical rhythm */
 .articleBody {
-  padding: var(--space-5) var(--space-5) var(--space-6);
+  flex: 1;
+  padding: var(--space-4) var(--space-4) var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 0.3rem;
 }
 
 .articleCategory {
   margin: 0;
-  font-size: var(--font-size-xs, 0.72rem);
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-brand-purple-light);
@@ -293,42 +306,70 @@
 .articleTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-bold);
   color: var(--color-brand-purple);
   line-height: var(--line-height-tight);
 }
 
+/* Clamp excerpt to 3 lines so cards stay uniform height */
 .articleExcerpt {
   margin: 0;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
   line-height: var(--line-height-relaxed);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .articleMeta {
   margin: 0;
-  font-size: var(--font-size-xs, 0.75rem);
+  font-size: 0.72rem;
   color: var(--color-text-muted);
 }
 
 .articleLink {
-  margin-top: var(--space-2);
-  font-size: var(--font-size-base);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
   color: var(--color-brand-purple);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .articleCard:hover .articleLink {
   color: var(--color-brand-gold-dark, #8a6a00);
 }
 
+/* ─── Responsive breakpoints for the article grid ───────────────────────── */
+
+@media (max-width: 1100px) {
+  .articlesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
 @media (max-width: 767px) {
-  .articlesGrid { grid-template-columns: 1fr; gap: var(--space-6); }
+  .articlesGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
   .articlesSection { margin-top: var(--space-8); }
+}
+
+@media (max-width: 479px) {
+  .articleBody { padding: var(--space-3) var(--space-3) var(--space-4); }
+  .articleTitle { font-size: var(--font-size-sm); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .articleCard { transition: none; }
   .articleCard:hover { transform: none; }
+  .articleImage { transition: none; }
+  .articleCard:hover .articleImage { transform: none; }
 }

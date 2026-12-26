@@ -2,9 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   RefreshCw, Search, ChevronLeft, ChevronRight, Eye,
-  MessageCircle, Pencil, Check, X,
+  MessageCircle, Pencil, Check, X, Trash2,
 } from 'lucide-react';
-import { fetchEnquiries, updateEnquiry } from '@/services/enquiriesService';
+import { fetchEnquiries, updateEnquiry, trashEnquiry } from '@/services/enquiriesService';
 import styles from './admin.module.css';
 
 /**
@@ -94,6 +94,8 @@ function EnquiriesPage() {
   const [expandedId, setExpandedId] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [draft, setDraft] = useState(null);
+  const [trashTarget, setTrashTarget] = useState(null);
+  const [trashing, setTrashing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState('');
   const [listError, setListError] = useState('');
@@ -112,6 +114,7 @@ function EnquiriesPage() {
       const result = await fetchEnquiries({
         page, pageSize: PAGE_SIZE,
         status: statusFilter, search: searchTerm,
+        trashView: false,
       });
       setRows(result.rows);
       setTotalCount(result.count);
@@ -130,6 +133,23 @@ function EnquiriesPage() {
     event.preventDefault();
     setPage(0);
     setSearchTerm(sanitiseSearchTerm(searchInput));
+  };
+
+  const confirmTrash = async () => {
+    if (!trashTarget) return;
+    setTrashing(true);
+    setNotice('');
+    try {
+      await trashEnquiry(trashTarget.id);
+      setRows((current) => current.filter((r) => r.id !== trashTarget.id));
+      setTotalCount((c) => Math.max(0, c - 1));
+      setNotice(`Registration ${trashTarget.reference} moved to Trash.`);
+    } catch (err) {
+      setNotice(err?.message || 'The enquiry could not be moved to Trash.');
+    } finally {
+      setTrashing(false);
+      setTrashTarget(null);
+    }
   };
 
   const changeStatus = async (row, nextStatus) => {
@@ -271,6 +291,7 @@ function EnquiriesPage() {
                   onSaveEdit={() => saveEdit(row)}
                   onDraftChange={updateDraft}
                   onStatusChange={(next) => changeStatus(row, next)}
+                  onTrash={() => setTrashTarget(row)}
                 />
               );
             })}
@@ -297,13 +318,36 @@ function EnquiriesPage() {
           Next <ChevronRight size={16} aria-hidden="true" />
         </button>
       </footer>
+
+      {trashTarget && (
+        <div className={styles.modalOverlay} role="dialog" aria-modal="true" aria-labelledby="trash-dialog-title">
+          <div className={styles.modalCard}>
+            <div className={styles.modalIcon} style={{ background: '#fff4d6', color: '#8a6a00' }}>
+              <Trash2 size={28} aria-hidden="true" />
+            </div>
+            <h2 id="trash-dialog-title" className={styles.modalTitle}>Move to Trash?</h2>
+            <p className={styles.modalText}>
+              Registration <strong>{trashTarget.reference}</strong> ({trashTarget.parent_name}) will be moved to Trash. You can restore it later.
+            </p>
+            <div className={styles.saveRow}>
+              <button type="button" className={styles.dangerButton} onClick={confirmTrash} disabled={trashing}>
+                <Trash2 size={16} aria-hidden="true" />
+                {trashing ? 'Moving…' : 'Move to Trash'}
+              </button>
+              <button type="button" className={styles.secondaryButton} onClick={() => setTrashTarget(null)} disabled={trashing}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
 
 function TableRows({
   row, expanded, editing, draft, sourceLabel,
-  onToggleExpand, onBeginEdit, onCancelEdit, onSaveEdit, onDraftChange, onStatusChange,
+  onToggleExpand, onBeginEdit, onCancelEdit, onSaveEdit, onDraftChange, onStatusChange, onTrash,
 }) {
   return (
     <>
@@ -338,6 +382,10 @@ function TableRows({
               <MessageCircle size={16} aria-hidden="true" />
               WhatsApp
             </a>
+            <button type="button" className={styles.dangerButton} onClick={onTrash}>
+              <Trash2 size={16} aria-hidden="true" />
+              Trash
+            </button>
           </div>
         </td>
       </tr>

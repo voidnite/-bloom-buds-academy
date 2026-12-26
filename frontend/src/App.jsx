@@ -14,6 +14,7 @@ import ContactPage from '@/pages/ContactPage';
 // import TutorsPage      from '@/pages/TutorsPage';
 // import TestimonialsPage from '@/pages/TestimonialsPage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import BlogArticlePage from '@/pages/BlogArticlePage';
 import AdminApp from '@/admin/AdminApp';
 
 /**
@@ -44,12 +45,15 @@ function App() {
         <Route path="/blog" element={<ResourcesPage />} />
         <Route path="/resources" element={<ResourcesPage />} />
 
+        {/* Individual published article (/blog/:slug) */}
+        <Route path="/blog/:slug" element={<BlogArticlePage />} />
+
         {/* Contact Us page */}
         <Route path="/contact" element={<ContactPage />} />
       </Route>
 
       {/* Private administration area — standalone layout, session-gated */}
-      <Route path="/admin" element={<AdminApp />} />
+      <Route path="/admin/*" element={<AdminApp />} />
 
       {/* ── 404 — always last ─────────────────────────────────────────────── */}
       <Route path="*" element={<NotFoundPage />} />

@@ -241,23 +241,10 @@ button {
 
 
 
-/* SPACE RESERVED FOR THE FIXED HEADER */
-
-body {
-  padding-top: 112px;
-}
-
-@media (max-width: 1279px) {
-  body {
-    padding-top: 90px;
-  }
-}
-
-@media (max-width: 767px) {
-  body {
-    padding-top: 76px;
-  }
-}
+/* SPACE RESERVED FOR THE FIXED HEADER —
+   applied on the PUBLIC layout wrapper (MainLayout .wrapper) rather than the
+   body, so full-bleed surfaces such as the /admin application shell start at
+   the very top of the viewport. Breakpoints mirror the fixed Navbar height. */
 
 
 /* ─── Scroll-reveal — sections opt in via [data-reveal] ────────────────────── */

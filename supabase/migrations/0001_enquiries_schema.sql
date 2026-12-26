@@ -20,13 +20,23 @@ CREATE SEQUENCE IF NOT EXISTS public.enquiries_reference_seq
     START WITH 1
     INCREMENT BY 1;
 
--- ─── Retired draft helper (defensive cleanup) ───────────────────────────────
--- An earlier draft exposed a callable next_enquiry_reference() generator, and
--- any EXECUTE grant on such a helper would let client roles consume sequence
--- numbers directly. Generation now lives solely inside the SECURITY DEFINER
--- guard trigger below. The guarded DROP neutralises the draft helper if a
--- previous draft of this migration was ever executed; on a clean project this
--- is a no-op.
+-- ─── Retired draft helper cleanup (two safe paths, no CASCADE) ──────────────
+-- CLEAN PROJECT PATH — your read-only preflight confirmed nothing exists yet,
+-- so the guard below skips the ALTER and DROP IF EXISTS is a no-op.
+-- DEFENSIVE UPGRADE PATH — if an earlier draft of this migration had ever
+-- been executed, the enquiries table could carry a column DEFAULT that
+-- depends on the draft generator, and a bare DROP FUNCTION would then fail
+-- (Postgres refuses to drop objects with dependents). We therefore remove
+-- any such DEFAULT first: an idempotent ALTER that breaks exactly that one
+-- dependency explicitly. No CASCADE is used and no unrelated object can be
+-- pulled in; only afterwards is the helper itself dropped when present.
+DO $cleanup$
+BEGIN
+    IF to_regclass('public.enquiries') IS NOT NULL THEN
+        EXECUTE 'ALTER TABLE public.enquiries ALTER COLUMN reference DROP DEFAULT';
+    END IF;
+END
+$cleanup$;
 DROP FUNCTION IF EXISTS public.next_enquiry_reference();
 
 -- ─── Enquiries table ────────────────────────────────────────────────────────
@@ -90,6 +100,13 @@ BEGIN
 END;
 $$;
 
+-- Trigger functions are never invoked directly by clients (their return type
+-- is `trigger`, which SQL and PostgREST cannot call); EXECUTE revokes below
+-- close the residual metadata surface without affecting trigger firing,
+-- which PostgreSQL performs with the table/function owner's machinery and
+-- does not gate on EXECUTE privileges of the role running the DML.
+REVOKE ALL ON FUNCTION public.set_enquiries_updated_at() FROM PUBLIC, anon, authenticated;
+
 DROP TRIGGER IF EXISTS enquiries_set_updated_at ON public.enquiries;
 CREATE TRIGGER enquiries_set_updated_at
     BEFORE UPDATE ON public.enquiries
@@ -136,6 +153,12 @@ BEGIN
 END;
 $$;
 
+-- Same closure for the reference guard: EXECUTE is revoked from every client
+-- role. Firing its trigger remains unaffected — Postgres runs trigger
+-- functions through the trigger machinery (here additionally as SECURITY
+-- DEFINER owner `postgres`), never through a role's EXECUTE privilege.
+REVOKE ALL ON FUNCTION public.guard_enquiries_reference() FROM PUBLIC, anon, authenticated;
+
 DROP TRIGGER IF EXISTS enquiries_guard_reference ON public.enquiries;
 CREATE TRIGGER enquiries_guard_reference
     BEFORE INSERT OR UPDATE ON public.enquiries
@@ -158,8 +181,11 @@ AS $$
             1));
 $$;
 
--- Maintenance-only helper: never exposed to anon (default PUBLIC grant
--- revoked) or to authenticated clients; runnable by the service role and,
--- implicitly, by `postgres` in the SQL Editor after data imports.
-REVOKE ALL ON FUNCTION public.resync_enquiries_reference_seq() FROM PUBLIC, anon;
+-- Maintenance-only helper: EXECUTE is revoked from PUBLIC, anon AND
+-- authenticated, so no client role can advance or resync the sequence through
+-- it. Only the server-side service role keeps an explicit grant; the
+-- `postgres` owner additionally retains execution implicitly — a function's
+-- owner is never dependent on ACL grants to run its own routine — so SQL
+-- Editor maintenance runs continue to work after data imports.
+REVOKE ALL ON FUNCTION public.resync_enquiries_reference_seq() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.resync_enquiries_reference_seq() TO service_role;

@@ -39,15 +39,26 @@ REVOKE ALL ON public.enquiries FROM anon;
 -- gated by the admin allowlist policies below (non-admin logins see nothing).
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.enquiries TO authenticated;
 
--- Reference sequence: client roles need NOTHING here. Reference generation
--- happens only inside the SECURITY DEFINER guard trigger (owner `postgres`),
--- and the public submission RPC likewise inserts as `postgres`, so neither
--- anon nor authenticated requires USAGE/SELECT to make inserts succeed.
--- Both client roles are revoked outright. The service role keeps the
--- privileges genuinely needed for maintenance: SELECT (inspect), and UPDATE —
--- required by setval() inside the resync helper after legacy data imports.
+-- Reference sequence + maintenance reads: client roles need NOTHING here.
+-- Revoke every privilege from every non-owner role FIRST — including the
+-- catch-all PUBLIC grant that schema defaults create — then hand the service
+-- role exactly what maintenance genuinely requires: USAGE (locate the
+-- sequence), SELECT (inspect its current value) and UPDATE, which setval()
+-- demands inside the resync helper after legacy imports. Reference
+-- generation itself happens only inside the SECURITY DEFINER guard trigger
+-- (owner `postgres`), and the public submission RPC likewise inserts as
+-- `postgres`, so neither anon nor authenticated needs anything for inserts
+-- to succeed.
+REVOKE ALL ON SEQUENCE public.enquiries_reference_seq FROM PUBLIC, anon, authenticated;
 GRANT USAGE, SELECT, UPDATE ON SEQUENCE public.enquiries_reference_seq TO service_role;
-REVOKE ALL ON SEQUENCE public.enquiries_reference_seq FROM anon, authenticated;
+
+-- The resync helper is SECURITY INVOKER and reads public.enquiries to find
+-- the highest imported reference; when the service role executes it, that
+-- role needs SELECT on the table (server-side service role traffic bypasses
+-- RLS by design). The owner `postgres` reads its own table without grants.
+-- Nothing broader is granted here: anon keeps zero privileges on enquiries,
+-- and authenticated keeps only the allowlist-gated CRUD granted above.
+GRANT SELECT ON public.enquiries TO service_role;
 
 -- ─── is_admin(): allowlist lookup used by every enquiry policy ───────────────
 CREATE OR REPLACE FUNCTION public.is_admin()

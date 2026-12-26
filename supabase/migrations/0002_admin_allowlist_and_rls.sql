@@ -39,14 +39,15 @@ REVOKE ALL ON public.enquiries FROM anon;
 -- gated by the admin allowlist policies below (non-admin logins see nothing).
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.enquiries TO authenticated;
 
--- Reference sequence: explicit grants so admin inserts through PostgREST can
--- evaluate the table default and the guard trigger's nextval() reliably.
--- (The public RPC runs as `postgres` and is unaffected by these grants.)
--- anon gets nothing at all: no sequence privileges (below) and no execute
--- grant on the reference builder (migration 0001), so anonymous clients
--- cannot consume sequence numbers through any path.
-GRANT USAGE, SELECT ON SEQUENCE public.enquiries_reference_seq TO authenticated;
-REVOKE ALL ON SEQUENCE public.enquiries_reference_seq FROM anon;
+-- Reference sequence: client roles need NOTHING here. Reference generation
+-- happens only inside the SECURITY DEFINER guard trigger (owner `postgres`),
+-- and the public submission RPC likewise inserts as `postgres`, so neither
+-- anon nor authenticated requires USAGE/SELECT to make inserts succeed.
+-- Both client roles are revoked outright. The service role keeps the
+-- privileges genuinely needed for maintenance: SELECT (inspect), and UPDATE —
+-- required by setval() inside the resync helper after legacy data imports.
+GRANT USAGE, SELECT, UPDATE ON SEQUENCE public.enquiries_reference_seq TO service_role;
+REVOKE ALL ON SEQUENCE public.enquiries_reference_seq FROM anon, authenticated;
 
 -- ─── is_admin(): allowlist lookup used by every enquiry policy ───────────────
 CREATE OR REPLACE FUNCTION public.is_admin()

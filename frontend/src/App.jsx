@@ -14,6 +14,7 @@ import ContactPage from '@/pages/ContactPage';
 // import TutorsPage      from '@/pages/TutorsPage';
 // import TestimonialsPage from '@/pages/TestimonialsPage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import AdminApp from '@/admin/AdminApp';
 
 /**
  * App — root route configuration for Bloom Buds Academy.
@@ -46,6 +47,9 @@ function App() {
         {/* Contact Us page */}
         <Route path="/contact" element={<ContactPage />} />
       </Route>
+
+      {/* Private administration area — standalone layout, session-gated */}
+      <Route path="/admin" element={<AdminApp />} />
 
       {/* ── 404 — always last ─────────────────────────────────────────────── */}
       <Route path="*" element={<NotFoundPage />} />

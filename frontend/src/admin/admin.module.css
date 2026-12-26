@@ -1,0 +1,520 @@
+/* ============================================================================
+   admin.module.css — Bloom Buds Academy private /admin area.
+   Brand palette: purple #8251B8 · deep purple #68409A · yellow #F5C542
+                  soft lavender #F6F1FB · white backgrounds.
+   Responsive: single-column cards under 760px, table becomes scrollable.
+   ============================================================================ */
+
+.adminRoot {
+  min-height: 100vh;
+  background: #f6f1fb;
+}
+
+.centeredNote {
+  padding: 4rem 1rem;
+  text-align: center;
+  color: #68409a;
+  font-weight: 600;
+}
+
+/* ── Login ────────────────────────────────────────────────────────────────── */
+
+.loginShell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, #68409a 0%, #8251b8 55%, #f6f1fb 130%);
+  padding: 1.5rem 1rem;
+}
+
+.loginCard {
+  width: min(420px, 100%);
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 24px 60px rgba(104, 64, 154, 0.35);
+}
+
+.loginBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.loginLogo {
+  width: 56px;
+  height: auto;
+}
+
+.loginKicker {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8251b8;
+  font-weight: 700;
+}
+
+.loginTitle {
+  margin: 0.15rem 0 0;
+  font-size: 1.35rem;
+  color: #2b1b40;
+}
+
+.loginIntro {
+  margin: 0 0 1.4rem;
+  color: #5a4a70;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.loginForm {
+  display: grid;
+  gap: 1rem;
+}
+
+.label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #3d2c55;
+}
+
+.labelRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #68409a;
+}
+
+.input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid #e6dcf3;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: #fbf9fe;
+  color: #2b1b40;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #8251b8;
+  background: #ffffff;
+}
+
+.formError {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #a02020;
+  font-size: 0.86rem;
+}
+
+.loginButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: #8251b8;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.loginButton:hover { background: #68409a; }
+.loginButton:disabled { opacity: 0.65; cursor: default; }
+
+.loginNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: #7a6b90;
+}
+
+/* ── Unauthorised screen ───────────────────────────────────────────────────── */
+
+.dashboardShell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.unauthorisedCard {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #68409a;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 12px 40px rgba(104, 64, 154, 0.12);
+}
+
+.unauthorisedTitle { margin: 0; font-size: 1.4rem; color: #2b1b40; }
+.unauthorisedText { margin: 0; max-width: 46ch; color: #5a4a70; line-height: 1.5; }
+
+/* ── Dashboard header ─────────────────────────────────────────────────────── */
+
+.dashboardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 8px 30px rgba(104, 64, 154, 0.1);
+}
+
+.dashboardBrand { display: flex; align-items: center; gap: 0.85rem; }
+.dashboardLogo { width: 48px; height: auto; }
+
+.dashboardKicker {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8251b8;
+  font-weight: 700;
+}
+
+.dashboardTitle { margin: 0.1rem 0 0; font-size: 1.2rem; color: #2b1b40; }
+
+.headerActions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 10px;
+  background: #8251b8;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.primaryButton:hover { background: #68409a; }
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border: 1.5px solid #8251b8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #68409a;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.secondaryButton:hover { background: #f6f1fb; }
+.secondaryButton:disabled { opacity: 0.45; cursor: default; }
+
+/* ── Stats cards ──────────────────────────────────────────────────────────── */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.9rem;
+}
+
+.statCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.6rem;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 0.95rem 1.1rem;
+  border-left: 5px solid #8251b8;
+  box-shadow: 0 6px 22px rgba(104, 64, 154, 0.08);
+}
+
+.statCard svg { grid-row: 1 / span 2; color: #8251b8; }
+
+.statValue {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #2b1b40;
+  line-height: 1.1;
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  color: #7a6b90;
+  font-weight: 600;
+}
+
+/* ── Toolbar ───────────────────────────────────────────────────────────────── */
+
+.toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 6px 22px rgba(104, 64, 154, 0.08);
+}
+
+.searchForm { display: flex; gap: 0.6rem; flex: 1 1 320px; }
+
+.searchWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  padding: 0 0.75rem;
+  border: 1.5px solid #e6dcf3;
+  border-radius: 10px;
+  background: #fbf9fe;
+  color: #8251b8;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.6rem 0;
+  font-size: 0.92rem;
+  color: #2b1b40;
+}
+
+.searchInput:focus { outline: none; }
+
+.filterLabel {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3d2c55;
+}
+
+.select {
+  padding: 0.5rem 0.6rem;
+  border: 1.5px solid #e6dcf3;
+  border-radius: 9px;
+  background: #fbf9fe;
+  color: #2b1b40;
+  font-size: 0.9rem;
+}
+
+.notice {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 9px;
+  background: #f6f1fb;
+  border-left: 4px solid #f5c542;
+  color: #4a3a63;
+  font-size: 0.88rem;
+}
+
+/* ── Table ────────────────────────────────────────────────────────────────── */
+
+.tableWrap {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow-x: auto;
+  box-shadow: 0 6px 22px rgba(104, 64, 154, 0.08);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+  font-size: 0.9rem;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 0.85rem 0.9rem;
+  background: #f6f1fb;
+  color: #68409a;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table tbody td {
+  padding: 0.85rem 0.9rem;
+  border-top: 1px solid #f0e9f8;
+  color: #3d2c55;
+  vertical-align: middle;
+}
+
+.rowActive { background: #faf7ff; }
+
+.referenceCell { font-weight: 700; color: #68409a; white-space: nowrap; }
+.subjectCell { max-width: 220px; }
+.dateCell { white-space: nowrap; color: #7a6b90; font-size: 0.84rem; }
+
+.tableState {
+  text-align: center;
+  padding: 2.2rem 1rem !important;
+  color: #7a6b90;
+}
+
+.rowActions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.iconButton,
+.iconButtonWhatsApp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iconButton {
+  border: 1.5px solid #8251b8;
+  color: #68409a;
+  background: #ffffff;
+}
+.iconButton:hover { background: #f6f1fb; }
+
+.iconButtonWhatsApp {
+  border: 1.5px solid #f5c542;
+  color: #8a6a00;
+  background: #fff9e6;
+  text-decoration: none;
+}
+.iconButtonWhatsApp:hover { background: #fdf1cc; }
+
+/* ── Status badges ─────────────────────────────────────────────────────────── */
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status_new {
+  background: #f6f1fb;
+  color: #68409a;
+  border: 1px solid #d9c9ee;
+}
+
+.status_reviewed {
+  background: #eef2fb;
+  color: #3d5aa0;
+  border: 1px solid #ccd8f0;
+}
+
+.status_contacted {
+  background: #fff4d6;
+  color: #8a6a00;
+  border: 1px solid #f5c542;
+}
+
+.status_enrolled {
+  background: #e4f6e8;
+  color: #1f7a3d;
+  border: 1px solid #bfe8c9;
+}
+
+.status_closed {
+  background: #f1f0f2;
+  color: #6f6a78;
+  border: 1px solid #d9d5df;
+}
+
+/* ── Detail row ────────────────────────────────────────────────────────────── */
+
+.detailRow td {
+  background: #faf7ff;
+  border-top: 2px solid #f5c542;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem 1.4rem;
+  margin: 0;
+}
+
+.detailGrid dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8251b8;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.detailGrid dd {
+  margin: 0;
+  color: #3d2c55;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.detailWide { grid-column: 1 / -1; }
+
+/* ── Pagination ───────────────────────────────────────────────────────────── */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.pageInfo {
+  color: #5a4a70;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* ── Mobile ────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .loginCard { padding: 1.6rem 1.2rem; }
+
+  .dashboardShell { padding: 1rem 0.6rem 2.5rem; gap: 1rem; }
+
+  .dashboardHeader { flex-direction: column; align-items: flex-start; }
+
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .searchForm { flex-direction: column; }
+
+  .statCard { padding: 0.8rem 0.9rem; }
+  .statValue { font-size: 1.35rem; }
+
+  .table { min-width: 720px; }
+
+  .pagination { justify-content: center; }
+}

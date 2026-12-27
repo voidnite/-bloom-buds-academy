@@ -222,17 +222,32 @@
   margin-top: var(--space-12);
 }
 
-/* Compact article grid: 3 columns on wide screens, 2 on medium, 1 on mobile.
-   minmax(0, 1fr) prevents any column ever overflowing its track.
-   The fixed minimum of 220px ensures cards never become unreadably narrow
-   before the grid collapses to fewer columns. */
+/*
+  Responsive article grid — 3 → 2 → 1 columns.
+
+  Width model: contained within the same .container (max-width 1280px,
+  padding-inline 24px → 16px → 12px) as the category cards, but capped at
+  1160px so it aligns visually with the category grid above it.
+
+  Column logic:
+    ≥ 1101px             3 columns  (desktop: 1440, 1280, 1024)
+    820px – 1100px       2 columns  (tablet-wide: 820)
+    768px – 819px        2 columns  (tablet: 768)
+    ≤ 767px              1 column   (mobile: 430, 390, 375, 320)
+
+  minmax(0, 1fr) prevents any column from ever overflowing its track,
+  regardless of image or text content width.
+*/
 .articlesGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-6);
+  max-width: 1160px;     /* align with category card grid */
+  margin: 0 auto;
 }
 
-/* Compact card — mirrors the category card heights so both rows look related */
+/* Each card: flex column so the "Read the article" link always sits at the
+   bottom, regardless of how much text the title or excerpt contains. */
 .articleCard {
   display: flex;
   flex-direction: column;
@@ -255,12 +270,14 @@
   outline-offset: 4px;
 }
 
-/* Fixed-ratio thumbnail so all cards align regardless of image dimensions */
+/* 16:9 thumbnail — fixed aspect ratio via CSS so all cards align
+   regardless of original image dimensions; object-fit crops. */
 .articleImageWrap {
   aspect-ratio: 16 / 9;
   width: 100%;
   overflow: hidden;
   background: var(--color-lavender);
+  flex-shrink: 0;        /* never let image region collapse */
 }
 
 .articleImage {
@@ -285,13 +302,15 @@
   background: linear-gradient(135deg, var(--color-lavender) 0%, var(--color-white) 100%);
 }
 
-/* Card body — compact vertical rhythm */
+/* Card body — compact, consistent vertical rhythm. flex: 1 makes the body
+   expand to fill card height so "Read the article" always aligns at bottom. */
 .articleBody {
   flex: 1;
   padding: var(--space-4) var(--space-4) var(--space-5);
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  min-width: 0;          /* prevent text from overflowing card boundary */
 }
 
 .articleCategory {
@@ -301,6 +320,9 @@
   text-transform: uppercase;
   color: var(--color-brand-purple-light);
   font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .articleTitle {
@@ -310,6 +332,11 @@
   font-weight: var(--font-weight-bold);
   color: var(--color-brand-purple);
   line-height: var(--line-height-tight);
+  /* Allow wrapping but cap at 3 lines on desktop so cards stay compact */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Clamp excerpt to 3 lines so cards stay uniform height */
@@ -328,8 +355,12 @@
   margin: 0;
   font-size: 0.72rem;
   color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* Pushes to card bottom; never wraps to new line */
 .articleLink {
   margin-top: auto;
   padding-top: var(--space-3);
@@ -339,14 +370,16 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  white-space: nowrap;
 }
 
 .articleCard:hover .articleLink {
   color: var(--color-brand-gold-dark, #8a6a00);
 }
 
-/* ─── Responsive breakpoints for the article grid ───────────────────────── */
+/* ─── Article grid breakpoints ───────────────────────────────────────────── */
 
+/* Tablet-wide (820px breakpoint mentioned in audit) and standard tablet */
 @media (max-width: 1100px) {
   .articlesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -354,17 +387,41 @@
   }
 }
 
+/* Mobile: single column */
 @media (max-width: 767px) {
   .articlesGrid {
     grid-template-columns: 1fr;
     gap: var(--space-5);
   }
   .articlesSection { margin-top: var(--space-8); }
+
+  /* On mobile, unclamping the title so it reads fully in one column */
+  .articleTitle {
+    -webkit-line-clamp: unset;
+    display: block;
+    overflow: visible;
+  }
 }
 
+/* Narrow mobile (375px and below) — tighten padding, keep readable font */
 @media (max-width: 479px) {
-  .articleBody { padding: var(--space-3) var(--space-3) var(--space-4); }
-  .articleTitle { font-size: var(--font-size-sm); }
+  .articleBody {
+    padding: var(--space-3) var(--space-3) var(--space-4);
+  }
+  /* Keep base font size — 14px was already the smallest we set */
+  .articleTitle {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Very narrow (320px): ensure nothing overflows the card edge */
+@media (max-width: 340px) {
+  .articleBody {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+  .articleLink {
+    font-size: 0.8rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

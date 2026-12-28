@@ -58,9 +58,8 @@
 }
 
 /* The Logo component renders two <img> elements side-by-side (symbol + wordmark).
-   Cap them so at mid-widths (1024–1279px) the lockup never pushes nav links
-   off-screen. At ≤900px the wordmark image is hidden in favour of the symbol
-   alone — see Logo override rules below. */
+   Heights are clamped AND the wordmark width is bounded so the lockup can
+   never widen the left grid column into the navigation track.             */
 .logoWrapper img {
   display: block;
   height: auto;
@@ -70,14 +69,17 @@
 
 /* Symbol (flower/book artwork) */
 .logoWrapper img:not([src*="wordmark"]) {
-  height: clamp(40px, 5.5vw, 64px);
+  height: clamp(36px, 5vw, 58px);
   width: auto;
 }
 
-/* Designed BLOOM BUDS ACADEMY name + tagline */
+/* Designed BLOOM BUDS ACADEMY name + tagline — height clamp plus a hard
+   max-width bound: an unbounded auto-width wordmark was enlarging the logo
+   column and stealing the centre track's space.                            */
 .logoWrapper img[src*="wordmark"] {
-  height: clamp(32px, 4.5vw, 56px);
+  height: clamp(26px, 3.8vw, 44px);
   width: auto;
+  max-width: 220px;
 }
 
 /* ─── DESKTOP NAVIGATION LINKS ───────────────────────────────────────────── */
@@ -86,7 +88,7 @@
   list-style: none;
   align-items: center;
   justify-content: center;
-  gap: clamp(2px, 1vw, 14px);
+  gap: clamp(2px, 0.6vw, 10px);
   margin: 0;
   padding: 0;
   flex-shrink: 1;
@@ -98,15 +100,16 @@
 .navLink {
   display: block;
   font-family: var(--font-body);
-  /* Typography reference: testimonial card body text (--font-size-lg, 18px).
-     clamp() keeps nav links readable at every width: 15px floor on mobile,
-     scaling to a comfortable 17px at desktop, never exceeding 17px so the
-     eight links + logo + CTA continue to fit inside the navbar grid.     */
-  font-size: clamp(0.9375rem, 1.35vw, 1.0625rem); /* 15px → ~17px → 17px */
+  /* Slightly reduced from the previous 15–17px band: eight nowrap links
+     plus the logo lockup and the Enquire Now button must coexist inside the
+     navbar row without the centred menu overflowing its grid track over the
+     brand (Home side) or the CTA (FAQ side). New band: 13px floor scaling to
+     a 15px desktop cap — still comfortably readable at a fixed header.     */
+  font-size: clamp(0.8125rem, 0.95vw, 0.9375rem); /* 13px → ~15px → 15px */
   font-weight: var(--font-weight-semibold);
   color: var(--color-text);
   text-decoration: none;
-  padding: 8px clamp(4px, 0.7vw, 9px);
+  padding: 6px clamp(3px, 0.5vw, 7px);
   border-bottom: 2px solid transparent;
   white-space: nowrap;
   transition: color 0.2s ease, border-color 0.2s ease;
@@ -123,9 +126,9 @@
 
 /* ─── DESKTOP CTA BUTTON ─────────────────────────────────────────────────── */
 /* The shared Button component's md size renders at font-size-base (16px).
-   Navbar CTA text is raised to the testimonial body reference (18px) with a
-   matching padding bump, scoped to this component only so no other button
-   elsewhere on the site changes size.                                       */
+   The navbar previously raised the CTA text to 18px, widening the button and
+   contributing to the right-side overlap over the FAQ link; it is restored
+   to the component's standard 16px md size, scoped to this slot only.      */
 .ctaDesktop {
   display: none; /* enabled with the desktop menu */
   flex-shrink: 0;
@@ -136,7 +139,7 @@
 .ctaDesktop :global(.button),
 .ctaDesktop a,
 .ctaDesktop button {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
 }
 
 /* ─── MOBILE HAMBURGER ───────────────────────────────────────────────────── */
@@ -222,8 +225,9 @@
 
 /* ─── BREAKPOINTS ────────────────────────────────────────────────────────── */
 
-/* Full desktop nav — wide enough for logo + 8 links + CTA in one row */
-@media (min-width: 1200px) {
+/* Full desktop nav (links + Enquire Now CTA) — only where the whole row's
+   minimum width genuinely fits: logo lockup + eight links + button.       */
+@media (min-width: 1400px) {
   .desktopMenu {
     display: flex;
   }
@@ -237,9 +241,9 @@
   }
 }
 
-/* Between 1024px and 1199px: show nav links but no CTA button to gain space.
-   The hamburger disappears; CTA lives only in the mobile drawer. */
-@media (min-width: 1024px) and (max-width: 1199px) {
+/* Links-only band: nav links render without the CTA button to preserve
+   breathing room; the CTA remains available via routes and the drawer.   */
+@media (min-width: 1150px) and (max-width: 1399px) {
   .desktopMenu {
     display: flex;
   }
@@ -248,13 +252,16 @@
     display: none;
   }
 
-  /* ctaDesktop stays hidden — saves ~110px for the nav links */
+  /* ctaDesktop stays hidden — frees ~150px so links never crowd the logo */
 }
 
-/* At ≤1023px show the wordmark but cap its size tightly so it fits
+/* Below 1150px the existing mobile/tablet pattern takes over early — the
+   hamburger drawer — so no link can ever overlap the brand or button.    */
+
+/* At ≤1149px show the wordmark but cap its size tightly so it fits
    alongside the symbol and hamburger even at 320px.
    The symbol stays at its clamped height; the wordmark scales to match.   */
-@media (max-width: 1023px) {
+@media (max-width: 1149px) {
   .logoWrapper img[src*="wordmark"] {
     height: auto;
     max-width: min(160px, calc(100vw - 120px)); /* 120px = symbol + hamburger + gaps */

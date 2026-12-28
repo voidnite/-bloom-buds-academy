@@ -44,7 +44,7 @@
 
 /* Large — header lockup */
 .lg .logoImage {
-  max-width: min(100%, 240px);
+  max-width: min(100%, 200px);
 }
 
 /* Extra Large — footer logo (single combined image, full column width) */

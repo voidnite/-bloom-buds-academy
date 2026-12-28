@@ -59,6 +59,30 @@ function buildWhatsAppMessage(form, reference) {
   return `${WHATSAPP_URL}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
+/**
+ * resolveFieldError — maps a Supabase RPC RAISE EXCEPTION message to the
+ * field it describes, so the form can highlight the specific input rather
+ * than showing only a generic banner. Mirrors the validation messages in
+ * migration 0003 (submit_enquiry).
+ * Returns an errors object { fieldName: message } or null for unknown errors.
+ * @param {string} msg error.message from the thrown Error
+ * @returns {object|null}
+ */
+function resolveFieldError(msg) {
+  if (!msg) return null;
+  const m = msg.toLowerCase();
+  if (m.includes('parent') || m.includes('guardian')) return { parent_name: msg };
+  if (m.includes('email')) return { email: msg };
+  if (m.includes('whatsapp')) return { whatsapp_number: msg };
+  if (m.includes("student's full name") || m.includes('student')) return { student_name: msg };
+  if (m.includes("child's age") || m.includes('age must be')) return { child_age: msg };
+  if (m.includes('grade') || m.includes('year group')) return { child_grade: msg };
+  if (m.includes('country')) return { country: msg };
+  if (m.includes('subject') || m.includes('learning area')) return { subject: msg };
+  if (m.includes('support') || m.includes('short sentence')) return { support_goals: msg };
+  return null;
+}
+
 function RegistrationPage() {
   useScrollReveal();
 
@@ -108,8 +132,8 @@ function RegistrationPage() {
 
     setSubmitting(true);
     try {
-      // Only a 2xx response from Django reaches here — the enquiry is saved
-      // and its unique reference is returned with the created record.
+      // submitEnquiry calls the Supabase submit_enquiry RPC and returns
+      // { reference } once the row is confirmed saved in the database.
       const saved = await submitEnquiry({
         parent_name: form.parent_name.trim(),
         email: form.email.trim(),
@@ -126,25 +150,16 @@ function RegistrationPage() {
       setReference(saved?.reference || '');
       setSubmitted(true);
     } catch (error) {
-      // Surface the true failure cause for diagnosis (status, backend detail);
-      // the user-facing message below never claims success on failure.
-      console.error('Enquiry submission failed:', {
-        status: error?.response?.status,
-        data: error?.response?.data,
-        message: error?.message,
-        requestUrl: error?.config?.url,
-      });
-      const detail = error?.response?.data;
-      if (detail && typeof detail === 'object' && !Array.isArray(detail)) {
-        const fieldErrors = {};
-        Object.entries(detail).forEach(([field, messages]) => {
-          fieldErrors[field] = Array.isArray(messages) ? messages.join(' ') : String(messages);
-        });
-        setErrors(fieldErrors);
-      } else if (error?.response) {
-        setErrors({
-          form: `The enquiry could not be saved (server responded ${error.response.status}). Please try again or contact us directly.`,
-        });
+      // Log the real error for diagnosis without exposing internals to the user.
+      console.error('Enquiry submission failed:', error?.message || error);
+
+      // The Supabase RPC surfaces server-side RAISE EXCEPTION messages in
+      // error.message. Map known field-validation phrases back to the
+      // relevant field so the form highlights the right input.
+      const msg = error?.message || '';
+      const fieldHint = resolveFieldError(msg);
+      if (fieldHint) {
+        setErrors(fieldHint);
       } else {
         setErrors({
           form: 'We could not submit your enquiry just now. Please check your connection and try again.',

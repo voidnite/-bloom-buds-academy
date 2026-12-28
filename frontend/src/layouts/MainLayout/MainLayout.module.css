@@ -2,24 +2,32 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  /* Reserved space for the fixed public Navbar (was previously a global body
-     padding, which pushed full-bleed surfaces like /admin down). Breakpoints
-     mirror the Navbar height exactly, so public pages look unchanged. */
-  padding-top: 112px;
+  /* Navbar height = clamp(64px, 8vw, 88px).
+     We add a 10px safety margin at each tier so content is never
+     obscured even if font metrics vary slightly across browsers.
+     Desktop:  88px + 4px  = 92px  (navbar max = 88px at ≥1100px)
+     Tablet:   82px + 10px = 92px  (navbar at 1024px = 8vw = 81.9px)
+     Mobile:   64px + 4px  = 68px  (navbar at ≤480px = 64px minimum)
+     We keep it simple with three clean steps. */
+  padding-top: 92px;
 }
 
 .main {
   flex: 1;
 }
 
-@media (max-width: 1279px) {
+/* From 480px to 1023px the navbar height is 8vw, peaking at 81.9px.
+   96px gives 14px clearance across this whole range — enough for all
+   browser text-rendering differences and sub-pixel rounding.          */
+@media (max-width: 1023px) {
   .wrapper {
-    padding-top: 90px;
+    padding-top: 96px;
   }
 }
 
-@media (max-width: 767px) {
+/* Below 480px clamp locks to 64px minimum; 72px gives 8px clearance. */
+@media (max-width: 479px) {
   .wrapper {
-    padding-top: 76px;
+    padding-top: 72px;
   }
 }

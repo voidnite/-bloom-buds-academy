@@ -230,6 +230,15 @@
 
 /* ─── Responsive ───────────────────────────────────────────────────────────── */
 
+/* Collapse form field rows earlier: at 640px each column is ~270px; at 540px
+   about 230px — labels with icons start wrapping or overlapping the input. */
+@media (max-width: 640px) {
+  .fieldRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
 @media (max-width: 991px) {
   .pageTitle {
     font-size: var(--font-size-3xl);
@@ -256,10 +265,7 @@
     padding: var(--space-6);
   }
 
-  .fieldRow {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
+  /* fieldRow already collapses at ≤640px above */
 
   .submitButton {
     width: 100%;

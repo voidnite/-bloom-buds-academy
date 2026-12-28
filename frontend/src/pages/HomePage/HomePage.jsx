@@ -5,6 +5,7 @@ import Button from '../../components/ui/Button/Button';
 import Card from '../../components/ui/Card/Card';
 import useScrollReveal from '../../hooks/useScrollReveal';
 import { BRAND } from '../../constants/brand';
+import { TUTORS } from '../../constants/tutors';
 import styles from './HomePage.module.css';
 
 /**
@@ -40,9 +41,14 @@ function HomePage() {
     return () => window.clearTimeout(timer);
   }, [location.hash]);
 
-  // Tutor imagery renders only when the supplied asset is registered in
-  // brand.js (BRAND.TUTORS_IMAGE) — never a broken or invented image path.
-  const showTutorsImage = Boolean(BRAND.TUTORS_IMAGE);
+  // Founder spotlight — Ms Thonia's real photograph drives the tutors section
+  // image. The asset path lives on her profile in constants/tutors.js, so the
+  // homepage and her tutor profile always share the same source photograph.
+  // If the photograph is ever absent, the section falls back to the centred
+  // text-only layout — never a stock or invented image.
+  const founder = TUTORS.find((tutor) => tutor.founder);
+  const founderImage = founder?.image || '';
+  const showTutorsImage = Boolean(founderImage);
 
   // Approved content: Why families choose Bloom Buds Academy
   const features = [
@@ -133,18 +139,45 @@ function HomePage() {
   // FAQ — accordion interaction state (one answer open at a time)
   const [openFaq, setOpenFaq] = useState(null);
 
-  // Parent Testimonials — genuine client-supplied reviews will be appended
-  // here ({ quote, parentName, childDetail }). Until then, clearly-labelled
-  // placeholders render; no fictional reviews, names, photos or ratings exist.
-  const testimonials = [];
-
-  const testimonialPlaceholders = testimonials.length > 0
-    ? []
-    : [
-        { key: 'placeholder-1', line: 'A parent experience will be shared here soon.' },
-        { key: 'placeholder-2', line: 'Genuine family feedback will appear in this card.' },
-        { key: 'placeholder-3', line: 'Approved parent voices are coming soon.' },
-      ];
+  // Approved parent testimonials — genuine client-supplied reviews.
+  const testimonials = [
+    {
+      key: 'testimonial-1',
+      title: 'A Wonderful Learning Experience',
+      quote: 'Bloom Buds Academy has been wonderful! We have seen positive changes in our child\u2019s learning, and we truly appreciate the patience, dedication and support from the team.',
+      attribution: 'Mrs O. | United Kingdom',
+    },
+    {
+      key: 'testimonial-2',
+      title: 'Phonics Success',
+      quote: 'We are so happy with the progress our child has made in phonics. Seeing our child confidently demonstrate what they have learnt and successfully pass their phonics assessment has been such a joy!',
+      attribution: 'Mrs E. | Canada',
+    },
+    {
+      key: 'testimonial-3',
+      title: 'Visible Academic Progress',
+      quote: 'We have noticed a remarkable improvement in our child\u2019s academic performance. The lessons have made a positive difference, and we are grateful for the support.',
+      attribution: 'Mrs A. | United Kingdom',
+    },
+    {
+      key: 'testimonial-4',
+      title: 'Patient and Dedicated Tutors',
+      quote: 'We appreciate the patience and commitment of the tutors. They take their time to ensure that our child understands what is being taught. Thank you for the wonderful work you do!',
+      attribution: 'Mr Ben | United Kingdom',
+    },
+    {
+      key: 'testimonial-5',
+      title: 'Growing Confidence',
+      quote: 'It is lovely to see our child becoming more confident and enthusiastic about learning. We appreciate the encouragement and personalised attention given throughout the learning journey.',
+      attribution: 'Mr M. | Indianapolis, USA',
+    },
+    {
+      key: 'testimonial-6',
+      title: 'A Service Worth Recommending',
+      quote: 'We are pleased with the learning experience at Bloom Buds Academy. The communication, commitment and quality of teaching have been encouraging. We are happy to be part of this learning community.',
+      attribution: 'Mrs B. | Canada',
+    },
+  ];
 
   // Approved content: Frequently Asked Questions (8 questions)
   const faqs = [
@@ -316,37 +349,40 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Our Tutors - Approved Content (introduction only, no invented profiles) */}
+      {/* Our Tutors — founder spotlight: text beside Ms Thonia's photograph.
+          DOM order (text → image → button) is preserved at every width; the
+          grid areas below place the image right and the button bottom-left on
+          desktop, and stack text → image → button on mobile.               */}
       <section id="our-tutors" className={styles.tutors} data-reveal>
         <div className="container">
-          <div className={showTutorsImage ? styles.tutorsSplit : styles.tutorsCenter}>
-            {showTutorsImage && (
+          {showTutorsImage ? (
+            <div className={styles.tutorsSplit}>
+              <div className={styles.tutorsTextBlock}>
+                <p className={styles.tutorsKicker}>OUR TUTORS</p>
+                <h2 className={styles.tutorsHeading}>Meet Our Dedicated Tutors</h2>
+                <p className={styles.tutorsIntro}>
+                  Our tutors are an important part of every learner's experience. We aim to work with educators
+                  who have relevant subject knowledge, teaching ability and a genuine commitment to supporting
+                  children's learning.
+                </p>
+                <p className={styles.tutorsIntro}>
+                  Tutor matching takes into account the learner's subject requirements, age or grade level,
+                  learning goals and the tutor's experience. We value patient instruction, clear communication,
+                  active learner participation and purposeful lesson planning.
+                </p>
+              </div>
               <div className={styles.tutorsMediaWrap}>
                 <span className={styles.tutorsBlob} aria-hidden="true" />
                 <span className={styles.tutorsDots} aria-hidden="true" />
                 <figure className={styles.tutorsFrame}>
                   <img
-                    src={BRAND.TUTORS_IMAGE}
-                    alt="A friendly Bloom Buds Academy tutor working with a laptop in an online learning environment"
+                    src={founderImage}
+                    alt="Ms Thonia, Founder and Lead Tutor of Bloom Buds Academy"
                     className={styles.tutorsImage}
                     loading="lazy"
                   />
                 </figure>
               </div>
-            )}
-            <div className={styles.tutorsTextBlock}>
-              <p className={styles.tutorsKicker}>OUR TUTORS</p>
-              <h2 className={styles.tutorsHeading}>Meet Our Dedicated Tutors</h2>
-              <p className={styles.tutorsIntro}>
-                Our tutors are an important part of every learner's experience. We aim to work with educators
-                who have relevant subject knowledge, teaching ability and a genuine commitment to supporting
-                children's learning.
-              </p>
-              <p className={styles.tutorsIntro}>
-                Tutor matching takes into account the learner's subject requirements, age or grade level,
-                learning goals and the tutor's experience. We value patient instruction, clear communication,
-                active learner participation and purposeful lesson planning.
-              </p>
               <div className={styles.tutorsAction}>
                 <Button as={Link} to="/tutors" size="lg" className={styles.tutorsCta}>
                   <ArrowRight size={18} aria-hidden="true" />
@@ -354,7 +390,30 @@ function HomePage() {
                 </Button>
               </div>
             </div>
-          </div>
+          ) : (
+            <div className={styles.tutorsCenter}>
+              <div className={styles.tutorsTextBlock}>
+                <p className={styles.tutorsKicker}>OUR TUTORS</p>
+                <h2 className={styles.tutorsHeading}>Meet Our Dedicated Tutors</h2>
+                <p className={styles.tutorsIntro}>
+                  Our tutors are an important part of every learner's experience. We aim to work with educators
+                  who have relevant subject knowledge, teaching ability and a genuine commitment to supporting
+                  children's learning.
+                </p>
+                <p className={styles.tutorsIntro}>
+                  Tutor matching takes into account the learner's subject requirements, age or grade level,
+                  learning goals and the tutor's experience. We value patient instruction, clear communication,
+                  active learner participation and purposeful lesson planning.
+                </p>
+              </div>
+              <div className={styles.tutorsAction}>
+                <Button as={Link} to="/tutors" size="lg" className={styles.tutorsCta}>
+                  <ArrowRight size={18} aria-hidden="true" />
+                  Meet Our Tutors
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -419,15 +478,13 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Parent Testimonials — placeholder cards until genuine reviews arrive */}
+      {/* Parent Testimonials — six genuine client-supplied reviews */}
       <section className={styles.testimonials} data-reveal>
         <div className="container">
           <div className={styles.testimonialsHeader}>
-            <h2 className={styles.sectionTitle}>Parent Testimonials</h2>
+            <h2 className={styles.sectionTitle}>What Parents Are Saying About Us ❤️</h2>
             <p className={styles.sectionSubtitle}>
-              We value the trust families place in Bloom Buds Academy. This section will feature genuine
-              feedback from parents about their experience with our tutors, communication and their
-              child&apos;s learning journey.
+              Real experiences. Growing confidence. Meaningful progress.
             </p>
           </div>
         </div>
@@ -435,7 +492,7 @@ function HomePage() {
         {/* Continuous gentle horizontal movement; pauses on hover */}
         <div className={styles.testimonialsViewport} aria-label="Parent testimonials">
           <div className={styles.testimonialsTrack}>
-            {[...testimonialPlaceholders, ...testimonialPlaceholders].map((card, index) => (
+            {[...testimonials, ...testimonials].map((card, index) => (
               <article
                 key={`${card.key}-${index}`}
                 className={styles.testimonialCard}
@@ -443,10 +500,9 @@ function HomePage() {
                 <span className={styles.testimonialQuoteIcon} aria-hidden="true">
                   <Quote size={26} />
                 </span>
-                <p className={styles.testimonialText}>{card.line}</p>
-                <p className={styles.testimonialMeta}>
-                  Parent experiences coming soon — genuine reviews will be shared here.
-                </p>
+                <p className={styles.testimonialTitle}>{card.title}</p>
+                <p className={styles.testimonialText}>&ldquo;{card.quote}&rdquo;</p>
+                <p className={styles.testimonialMeta}>— {card.attribution}</p>
               </article>
             ))}
           </div>

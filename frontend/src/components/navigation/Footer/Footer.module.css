@@ -1,8 +1,8 @@
 /* ─── Footer ────────────────────────────────────────────────────────────────── */
 .footer {
-  background-color: var(--color-brand-purple-dark);  /* #3C0B66 - deep purple */
+  background-color: var(--color-brand-purple-dark); /* #3C0B66 deep purple */
   color: var(--color-white);
-  padding: var(--space-16) 0 var(--space-8);
+  padding: clamp(var(--space-10), 6vw, var(--space-14)) 0 var(--space-8);
 }
 
 .container {
@@ -11,12 +11,13 @@
   padding-inline: var(--container-pad);
 }
 
-/* ─── Top Section (4 columns) ───────────────────────────────────────────────── */
+/* ─── Top Section ───────────────────────────────────────────────────────────── */
 .topSection {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-10);
-  padding-bottom: var(--space-10);
+  align-items: start;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -24,19 +25,35 @@
 .brandColumn {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+/* Footer logo image — explicit size constraints at every breakpoint.
+   The Logo component (variant="footer") renders a single <img>.
+   min(100%, Xpx) keeps the logo responsive and prevents overflow on
+   any screen width, including 320px mobile.                            */
+.brandColumn img,
+.brandColumn a img {
+  display: block;
+  max-width: min(100%, 200px);  /* mobile base: ~190–210px depending on available space */
+  max-height: 110px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .brandStatement {
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
+  /* Footer brand description — enlarged for comfortable readability (20px) */
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
   color: var(--color-white);
   line-height: var(--line-height-relaxed);
 }
 
 .brandSupporting {
-  font-size: var(--font-size-sm);
-  color: rgba(255, 255, 255, 0.8);
+  /* Supporting line enlarged one step as well (18px) */
+  font-size: var(--font-size-lg);
+  color: rgba(255, 255, 255, 0.75);
   line-height: var(--line-height-relaxed);
 }
 
@@ -45,13 +62,15 @@
 .contactColumn {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .columnTitle {
+  /* Footer column heading — enlarged (24px) and bolded to extrabold (800)
+     so the headings read clearly heavier than the links beneath them.     */
   font-family: var(--font-heading);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
   color: var(--color-white);
   margin-bottom: var(--space-2);
 }
@@ -63,11 +82,12 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .footerLink {
-  font-size: var(--font-size-base);
+  /* Footer links — enlarged from 16px to 18px */
+  font-size: var(--font-size-lg);
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   transition: color var(--transition-fast);
@@ -81,37 +101,47 @@
 /* ─── Contact Links ─────────────────────────────────────────────────────────── */
 .contactLink {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-2);
-  font-size: var(--font-size-base);
+  /* Footer email / phone — enlarged from 16px to 18px */
+  font-size: var(--font-size-lg);
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   transition: color var(--transition-fast);
+  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .contactLink:hover {
   color: var(--color-brand-gold);
 }
 
+.contactLink svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 /* ─── Social Links ──────────────────────────────────────────────────────────── */
 .socialLinks {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
 }
 
 .socialIcon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-full);
   background-color: rgba(255, 255, 255, 0.1);
   color: var(--color-white);
   text-decoration: none;
   transition: background-color var(--transition-fast), color var(--transition-fast);
+  flex-shrink: 0;
 }
 
 .socialIcon:hover {
@@ -119,21 +149,20 @@
   color: var(--color-white);
 }
 
-/* Pending social icons — visible and styled, but deliberately not clickable
-   until the client supplies the official Facebook/Instagram URLs. */
 .socialPending {
   cursor: default;
   opacity: 0.75;
 }
 
-/* ─── Bottom Section (Copyright) ────────────────────────────────────────────── */
+/* ─── Bottom Section ────────────────────────────────────────────────────────── */
 .bottomSection {
-  padding-top: var(--space-8);
+  padding-top: var(--space-6);
   text-align: center;
 }
 
 .copyright {
-  font-size: var(--font-size-sm);
+  /* Copyright — enlarged from 14px to 16px for readability */
+  font-size: var(--font-size-base);
   color: rgba(255, 255, 255, 0.6);
 }
 
@@ -146,12 +175,57 @@
 
 @media (min-width: 768px) {
   .topSection {
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: 1.4fr 1fr 1fr;
   }
 }
 
+/* ─── Desktop — 4-column layout, all columns top-aligned ───────────────────── */
 @media (min-width: 1024px) {
   .topSection {
-    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+    align-items: start;
+  }
+
+  /* Desktop logo — 260px wide, 130px tall max */
+  .brandColumn img,
+  .brandColumn a img {
+    max-width: min(100%, 260px);
+    max-height: 130px;
+  }
+
+  /* Push the three link/contact columns down ~32px so their headings align
+     with the top of the larger logo image. Applied to desktop only.      */
+  .linksColumn,
+  .contactColumn {
+    padding-top: 32px;
+  }
+}
+
+/* Tablet — 480px to 1023px */
+@media (min-width: 480px) and (max-width: 1023px) {
+  .brandColumn img,
+  .brandColumn a img {
+    max-width: min(100%, 220px);
+    max-height: 115px;
+  }
+}
+
+@media (max-width: 479px) {
+  .footer {
+    padding-top: var(--space-10);
+  }
+
+  .topSection {
+    gap: var(--space-6);
+  }
+
+  /* Mobile brand statement drops one step so it wraps gracefully on a
+     320px screen without dominating the footer, while staying readable. */
+  .brandStatement {
+    font-size: var(--font-size-lg);
+  }
+
+  .brandSupporting {
+    font-size: var(--font-size-base);
   }
 }

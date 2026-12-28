@@ -17,8 +17,6 @@ export default defineConfig({
   },
 
   // ─── Path aliases ────────────────────────────────────────────────────────────
-  // Allows imports like: import Button from '@/components/ui/Button'
-  // instead of:          import Button from '../../components/ui/Button'
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
@@ -27,13 +25,6 @@ export default defineConfig({
 
   server: {
     port: 5173,
-    // Proxy API requests to the Django backend during development.
-    // The React app calls /api/... and Vite forwards them to Django on 8000.
-    proxy: {
-      '/api': {
-        target: 'http://localhost:8000',
-        changeOrigin: true,
-      },
-    },
+    // No /api proxy — the frontend talks exclusively to Supabase.
   },
 });

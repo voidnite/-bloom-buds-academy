@@ -1,1 +1,416 @@
-/* TutorsPage styles */
+/* ═══════════════════════════════════════════════════════════════════════════
+   TutorsPage — Our Tutors
+
+   Two visual sections:
+   1. Founder feature (Ms Thonia) — prominent, centred, full-width card in a
+      deep-purple band so she is immediately distinguished as the academy
+      founder without looking unrelated to the other tutor cards.
+   2. Teaching team — standard 3 / 2 / 1 responsive grid.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* ─── Page header ─────────────────────────────────────────────────────────── */
+
+.header {
+  background: linear-gradient(135deg, var(--color-lavender) 0%, var(--color-white) 100%);
+  padding: var(--space-16) 0;
+}
+
+.headerInner {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.headerBadge {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-light) 100%);
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-purple);
+}
+
+.pageTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-4);
+}
+
+.pageIntro {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ─── Founder featured section ───────────────────────────────────────────── */
+
+.founderSection {
+  padding: var(--space-14) 0;
+  background: linear-gradient(160deg, #3C0B66 0%, #68409A 100%);
+}
+
+.founderKicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-8);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-brand-gold-light);
+}
+
+/* Centre the featured card and cap its width so it stays elegant */
+.founderWrap {
+  max-width: 540px;
+  margin-inline: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ─── Teaching team section ────────────────────────────────────────────────── */
+
+.listing {
+  padding: var(--space-16) 0;
+  background-color: var(--color-white);
+}
+
+.listingHeading {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--space-10);
+  text-align: center;
+}
+
+/* Six-card grid: exactly 3 columns on wide screens */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+/* ─── Shared card base ───────────────────────────────────────────────────── */
+
+.tutorCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 6px solid var(--color-brand-gold);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(104, 64, 154, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tutorCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(60, 11, 102, 0.22);
+}
+
+.tutorCard:focus-within {
+  outline: 3px solid var(--color-brand-gold);
+  outline-offset: 3px;
+}
+
+/* ─── Featured card — white card on the purple band ─────────────────────── */
+
+.tutorCardFeatured {
+  /* Override so the featured card stays white against the purple background */
+  border-top-width: 8px;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.3);
+}
+
+.tutorCardFeatured:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36);
+}
+
+/* ─── Photo area ─────────────────────────────────────────────────────────── */
+
+.photoWrap {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-lavender);
+  flex-shrink: 0;
+}
+
+/* Featured card: slightly wider portrait so it feels more prominent */
+.photoWrapFeatured {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-lavender);
+  flex-shrink: 0;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.tutorCard:hover .photo {
+  transform: scale(1.04);
+}
+
+.photoPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  background:
+    radial-gradient(closest-side, rgba(245, 197, 66, 0.14), transparent),
+    linear-gradient(160deg, var(--color-lavender) 0%, var(--color-white) 100%);
+}
+
+.placeholderInitials {
+  width: 116px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-light) 100%);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.04em;
+  box-shadow: var(--shadow-purple);
+}
+
+.placeholderIcon {
+  color: var(--color-brand-purple-light);
+  opacity: 0.85;
+}
+
+/* ─── Card body ──────────────────────────────────────────────────────────── */
+
+.cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  min-width: 0;
+}
+
+.cardBodyFeatured {
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  gap: var(--space-4);
+}
+
+/* Founder banner inside the featured card */
+.founderBanner {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  background: linear-gradient(135deg, var(--color-brand-gold) 0%, var(--color-brand-gold-light) 100%);
+  color: var(--color-dark-text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.roleBadge {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  background: var(--color-lavender);
+  color: var(--color-brand-purple);
+  border: 1px solid #d9c9ee;
+  white-space: nowrap;
+}
+
+.roleBadge.roleFounder {
+  background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-light) 100%);
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+.tutorName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+  line-height: var(--line-height-tight);
+}
+
+.tutorNameFeatured {
+  font-size: var(--font-size-3xl);
+}
+
+.specialList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.specialization {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-purple);
+  background: var(--color-lavender);
+  border: 1px solid #e6dcf3;
+  white-space: nowrap;
+}
+
+.cardAction {
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+.cardAction .viewProfile {
+  align-self: flex-start;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+
+/* Large tablet: 2-column grid */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  /* Featured card stays at a natural width inside its capped wrapper */
+  .founderWrap {
+    max-width: 480px;
+  }
+}
+
+/* Tablet portrait */
+@media (max-width: 820px) {
+  .founderWrap {
+    max-width: 420px;
+  }
+}
+
+/* Mobile landscape / small tablet */
+@media (max-width: 767px) {
+  .header,
+  .founderSection,
+  .listing {
+    padding: var(--space-10) 0;
+  }
+
+  .pageTitle {
+    font-size: var(--font-size-2xl);
+  }
+
+  .pageIntro {
+    font-size: var(--font-size-base);
+  }
+
+  .listingHeading {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-8);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .founderWrap {
+    max-width: 400px;
+  }
+
+  .tutorNameFeatured {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Narrow mobile — 320px minimum */
+@media (max-width: 479px) {
+  .cardBody {
+    padding: var(--space-4) var(--space-4) var(--space-5);
+  }
+
+  .cardBodyFeatured {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+
+  .tutorName {
+    font-size: var(--font-size-xl);
+  }
+
+  .tutorNameFeatured {
+    font-size: var(--font-size-2xl);
+  }
+
+  .roleBadge {
+    font-size: var(--font-size-xs);
+  }
+
+  .placeholderInitials {
+    width: 96px;
+    height: 96px;
+    font-size: var(--font-size-2xl);
+  }
+
+  .founderWrap {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorCard,
+  .photo {
+    transition: none;
+  }
+
+  .tutorCard:hover {
+    transform: none;
+  }
+
+  .tutorCard:hover .photo {
+    transform: none;
+  }
+}

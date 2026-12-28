@@ -1,18 +1,19 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    Logo Component — Bloom Buds Academy Official Brand Logo
 
-   The official logo image (1088 × 911 px natural) contains the artwork,
-   brand name and tagline as one complete image. It renders at its natural
-   proportions: width-driven, height auto, aspect ratio preserved.
+   The header lockup renders two images side-by-side: the symbol (flower/book)
+   and the designed-name wordmark. Both are width-driven with auto height so
+   the natural aspect ratio is always preserved.
 
-   Only responsive max-width constraints are applied so the logo never
-   overflows its container or the viewport. No fixed heights or shrinking.
+   The Navbar CSS manages the actual rendered heights (via clamp()) and the
+   visibility of the wordmark at narrow widths. This module file only provides
+   the flex container, default image constraints, and footer-specific sizing.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .logo {
   display: flex;
   align-items: center;
-  gap: var(--space-3); /* separation between symbol and designed-name image */
+  gap: var(--space-2);
 }
 
 .logoImage {
@@ -21,11 +22,14 @@
   height: auto;
   max-width: 100%;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .link {
   text-decoration: none;
   display: inline-flex;
+  align-items: center;
+  min-width: 0;
   transition: opacity var(--transition-fast);
 }
 
@@ -34,27 +38,24 @@
 }
 
 /* ─── Size Variants ───────────────────────────────────────────────────────────
-   Sizes only choose how much horizontal room the logo may occupy.
-   Height is never constrained — it follows the image's natural ratio.
-   Responsive caps prevent screen overflow on any device.
-   ─────────────────────────────────────────────────────────────────────────── */
+   The Navbar stylesheet drives actual px sizes via clamp() rules scoped to
+   .logoWrapper img selectors. These max-width caps prevent the logo from
+   blowing out if the Navbar styles are ever removed or overridden.         */
 
-/* Large — header logo */
+/* Large — header lockup */
 .lg .logoImage {
-  max-width: min(100%, 420px);
+  max-width: min(100%, 240px);
 }
 
-/* Extra Large — footer logo */
+/* Extra Large — footer logo (single combined image, full column width) */
 .xl .logoImage {
-  max-width: 100%;
+  max-width: min(100%, 220px);
 }
 
-/* ─── Responsive Adjustments ────────────────────────────────────────────────── */
-
-/* Keep room for the hamburger toggle on mobile/tablet,
-   and never exceed the desktop cap */
-@media (max-width: 1023px) {
-  .lg .logoImage {
-    max-width: min(100%, 420px, calc(100vw - 110px));
+/* ─── Footer logo sizing ─────────────────────────────────────────────────── */
+/* Keeps the footer logo proportionate — not so wide it dominates the column */
+@media (max-width: 639px) {
+  .xl .logoImage {
+    max-width: 160px;
   }
 }

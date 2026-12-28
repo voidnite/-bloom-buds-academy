@@ -1,15 +1,10 @@
 /**
- * enquiries — enquiry persistence backed by Supabase.
+ * enquiries — public enquiry submission backed by Supabase.
  *
- * Public submissions go through the `submit_enquiry` Postgres function
- * (supabase/migrations/0003_submit_enquiry_rpc.sql). The RPC enforces
- * server-side validation, assigns the REG-#### registration reference and
- * returns it — anonymous visitors can neither forge references nor read any
- * existing enquiry. All list/detail/update operations are admin-dashboard
- * concerns handled under RLS by src/admin/*.
- *
- * submitEnquiry resolves with { reference } only when Supabase confirms the
- * insert; every failure path rejects, so the UI never shows a false success.
+ * Anonymous visitors submit through the `submit_enquiry` Postgres RPC
+ * (migration 0003). The function validates the payload server-side,
+ * assigns a REG-#### reference, and returns it. Visitors cannot read
+ * or modify any existing enquiry through this path.
  */
 
 import { requireSupabase } from './supabaseClient';

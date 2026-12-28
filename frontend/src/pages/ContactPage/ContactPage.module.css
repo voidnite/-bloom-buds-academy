@@ -7,7 +7,7 @@
 
 .page {
   width: 100%;
-  overflow-x: clip; /* clip (not hidden) — single main page scrollbar */
+  overflow-x: clip;
 }
 
 /* ─── Page header ─────────────────────────────────────────────────────────── */
@@ -38,7 +38,11 @@
   line-height: var(--line-height-relaxed);
 }
 
-/* ─── Contact cards ────────────────────────────────────────────────────────── */
+/* ─── Contact cards grid ─────────────────────────────────────────────────────
+   On single-column mobile each card is full-width; on tablet 2 columns;
+   on desktop auto-fit adapts to available space.
+   minmax uses min(260px, 100%) so on a 320px viewport a single card is
+   296px (100% - 24px container padding) and never overflows.              */
 
 .details {
   padding: var(--space-16) 0;
@@ -47,8 +51,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: var(--space-8);
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-6);
   max-width: 1160px;
   margin: 0 auto;
   width: 100%;
@@ -56,10 +60,14 @@
   align-items: stretch;
 }
 
+/* ─── Contact card base ───────────────────────────────────────────────────── */
+
 .contactCard {
   border-top: 6px solid var(--color-brand-gold);
   display: flex;
   flex-direction: column;
+  min-width: 0;                /* prevents cards from ever exceeding their grid track */
+  overflow: hidden;            /* keeps yellow border visible and content inside */
   transition:
     background-color 0.35s ease,
     background-image 0.35s ease,
@@ -86,6 +94,7 @@
   background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-light) 100%);
   color: var(--color-white);
   box-shadow: var(--shadow-purple);
+  flex-shrink: 0;
   transition: background-color 0.35s ease, background-image 0.35s ease, color 0.35s ease;
 }
 
@@ -120,15 +129,43 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
+/* ─── Contact action (Gmail button, WhatsApp button) ─────────────────────────
+   Previously used align-items: flex-start which left-aligned the button.
+   Changed to align-items: stretch so the button fills its track width —
+   this keeps it correctly centred when the card is in a single-column
+   layout on mobile and naturally left-aligned inside a wider card column.  */
 .contactAction {
   margin-top: auto;
   display: flex;
   flex-direction: column;
+  align-items: stretch;        /* FIX: button extends to full card width at mobile */
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* On wide cards (≥400px) revert to left-aligned compact button */
+@media (min-width: 400px) {
+  .contactAction {
+    align-items: flex-start;
+  }
+}
+
+/* Gmail/email button — allow long addresses to wrap onto a second line
+   rather than truncating. overflow-wrap: anywhere breaks the email string
+   at any character boundary so it always stays inside the card width.    */
+a.emailButton,
+button.emailButton {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;         /* wrapping allowed — overrides any Button-component default */
+  box-sizing: border-box;
+  /* Icon + text stay flex row; text wraps inside its own span             */
+  display: inline-flex;
   align-items: flex-start;
   gap: var(--space-2);
 }
 
-/* Gold email button slides to brand purple on hover */
 a.emailButton:hover,
 button.emailButton:hover {
   background-color: var(--color-brand-purple);
@@ -136,19 +173,26 @@ button.emailButton:hover {
   box-shadow: var(--shadow-purple);
 }
 
-/* WhatsApp-styled action anchor (site-wide green treatment) */
+/* ─── WhatsApp button ────────────────────────────────────────────────────── */
+
 .whatsappButton {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   background-color: #25D366;
   color: var(--color-white);
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-full);
   text-decoration: none;
   font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-base);
   box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
   transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -158,31 +202,41 @@ button.emailButton:hover {
   box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
 }
 
-/* ─── Social media links (Contact page) ───────────────────────────────────── */
+/* ─── Social media card ──────────────────────────────────────────────────── */
 
 .socialCard {
   border-top-color: var(--color-brand-purple-light);
 }
 
+/* Social links — wrap so both buttons fit on narrow cards without overflow */
 .socialLinks {
   margin-top: auto;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  width: 100%;
 }
 
+/* Each social pill: allow it to shrink/grow so both fit side-by-side when
+   there's room, or stack when the card is narrow (e.g. 320px viewport).   */
 .socialLink {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
   border: 2px solid var(--color-brand-purple-light);
   border-radius: var(--radius-full);
   color: var(--color-brand-purple);
   background-color: var(--color-white);
   text-decoration: none;
   font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
+  flex: 1 1 auto;              /* FIX: pills share space, then wrap */
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
   transition:
     background-color 0.3s ease,
     color 0.3s ease,
@@ -204,7 +258,7 @@ button.emailButton:hover {
   outline-offset: 3px;
 }
 
-/* ─── Additional guidance ──────────────────────────────────────────────────── */
+/* ─── Additional guidance strip ─────────────────────────────────────────── */
 
 .guidance {
   max-width: 760px;
@@ -235,6 +289,8 @@ button.emailButton:hover {
   font-size: var(--font-size-lg);
   color: var(--color-text);
   line-height: var(--line-height-relaxed);
+  min-width: 0;
+  word-break: break-word;
 }
 
 /* ─── Responsive ───────────────────────────────────────────────────────────── */
@@ -265,16 +321,34 @@ button.emailButton:hover {
     font-size: var(--font-size-lg);
   }
 
+  /* Single-column grid on narrow screens: each card is full viewport width
+     minus container padding — no card ever clips to the right edge.       */
   .grid {
     grid-template-columns: 1fr;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
   .guidance {
     margin-top: var(--space-8);
     padding: var(--space-6);
     flex-direction: column;
+    align-items: center;
     text-align: center;
+  }
+
+  .guidanceText {
+    text-align: center;
+  }
+}
+
+@media (max-width: 479px) {
+  /* Social pills stack vertically so neither is ever partially hidden */
+  .socialLinks {
+    flex-direction: column;
+  }
+
+  .socialLink {
+    justify-content: center;
   }
 }
 
@@ -283,12 +357,14 @@ button.emailButton:hover {
   .contactIcon,
   .contactTitle,
   .contactText,
-  .whatsappButton {
+  .whatsappButton,
+  .socialLink {
     transition: none;
   }
 
   .contactCard:hover,
-  .whatsappButton:hover {
+  .whatsappButton:hover,
+  .socialLink:hover {
     transform: none;
   }
 }

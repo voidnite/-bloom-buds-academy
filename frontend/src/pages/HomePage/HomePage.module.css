@@ -518,13 +518,37 @@ button.ctaContact:hover {
 
 .tutorsSplit {
   display: grid;
+  /* Two-column founder spotlight: text left, photograph right, button under
+     the text. Grid areas keep the DOM order (text → image → button) intact
+     so mobile simply restacks the same three children in that order.      */
   grid-template-columns: 1.05fr 1fr;
-  gap: var(--space-12);
-  align-items: center;
+  grid-template-areas:
+    "text media"
+    "action media";
+  column-gap: var(--space-12);
+  row-gap: var(--space-8);
+  align-items: start;
   max-width: 1160px;
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
+}
+
+.tutorsSplit .tutorsTextBlock {
+  grid-area: text;
+  align-self: end;
+}
+
+.tutorsSplit .tutorsMediaWrap {
+  grid-area: media;
+  align-self: center;
+  display: flex;
+  justify-content: center;
+}
+
+.tutorsSplit .tutorsAction {
+  grid-area: action;
+  justify-content: flex-start;
 }
 
 /* Centred fallback while no tutor image is registered */
@@ -569,8 +593,10 @@ button.ctaContact:hover {
   position: relative;
   z-index: 1;
   margin: 0;
+  width: 100%;
+  max-width: 520px;           /* keeps the founder portrait large yet balanced */
   background-color: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(60, 11, 102, 0.08);
+  border: 3px solid rgba(104, 64, 154, 0.30); /* subtle rounded purple frame */
   padding: var(--space-3);
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-lg);
@@ -585,7 +611,10 @@ button.ctaContact:hover {
 .tutorsImage {
   display: block;
   width: 100%;
-  height: auto; /* natural aspect ratio — never stretched or cropped */
+  aspect-ratio: 4 / 5;          /* portrait framing consistent with tutor cards */
+  height: auto;
+  object-fit: cover;            /* crops without distorting the founder's face */
+  object-position: center top;  /* keeps the face anchored inside the crop */
   border-radius: var(--radius-xl);
 }
 
@@ -677,6 +706,15 @@ button.tutorsCta:hover {
   box-sizing: border-box;
 }
 
+/* Collapse the two-column CTA earlier — at 820px each column is ~380px,
+   which is tight for the purple contact card with long phone/email strings. */
+@media (max-width: 860px) {
+  .ctaGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
 /* Left Column - Enquiry CTA */
 .ctaEnquiry {
   background-color: rgba(255, 255, 255, 0.5);
@@ -722,6 +760,8 @@ button.tutorsCta:hover {
   box-shadow: 0 12px 32px rgba(60, 11, 102, 0.3);
   width: 100%;
   box-sizing: border-box;
+  min-width: 0;                /* prevents blowout inside the grid track */
+  overflow: hidden;
 }
 
 .contactCardTitle {
@@ -747,12 +787,15 @@ button.tutorsCta:hover {
 
 .contactItem {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-3);
   color: var(--color-white);
   text-decoration: none;
   transition: color var(--transition-fast);
   font-size: var(--font-size-base);
+  min-width: 0;
+  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .contactItem:hover {
@@ -856,7 +899,8 @@ button.tutorsCta:hover {
 
 /* ── Cards ──────────────────────────────────────────────────────────────── */
 .testimonialCard {
-  flex: 0 0 320px;
+  /* Widened from 320px to 360px to accommodate title + quote + attribution */
+  flex: 0 0 360px;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -899,6 +943,21 @@ button.tutorsCta:hover {
   color: var(--color-dark-text);
 }
 
+/* Testimonial card title — the highlighted heading above the quote */
+.testimonialTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+  line-height: var(--line-height-tight);
+  transition: color 0.35s ease;
+}
+
+.testimonialCard:hover .testimonialTitle {
+  color: var(--color-brand-gold);
+}
+
 .testimonialText {
   font-size: var(--font-size-lg);
   color: var(--color-text);
@@ -928,11 +987,15 @@ button.tutorsCta:hover {
   }
 
   .testimonialCard {
-    flex-basis: 280px;
+    flex-basis: 300px;
     padding: var(--space-5);
   }
 
   .testimonialText {
+    font-size: var(--font-size-base);
+  }
+
+  .testimonialTitle {
     font-size: var(--font-size-base);
   }
 }
@@ -947,6 +1010,7 @@ button.tutorsCta:hover {
 
   .testimonialCard,
   .testimonialQuoteIcon,
+  .testimonialTitle,
   .testimonialText,
   .testimonialMeta {
     transition: none;
@@ -1341,7 +1405,16 @@ button.faqCtaButton:hover {
 
   .tutorsSplit {
     grid-template-columns: 1fr;
-    gap: var(--space-8);
+    grid-template-areas:
+      "text"
+      "media"
+      "action";
+    row-gap: var(--space-6);
+  }
+
+  .tutorsSplit .tutorsFrame {
+    max-width: 420px;
+    margin-inline: auto;
   }
 
   .tutorsSplit .tutorsAction,
@@ -1361,9 +1434,8 @@ button.faqCtaButton:hover {
     padding: var(--space-12) 0;
   }
   
+  /* ≤767px already covered by the ≤860px breakpoint above; keep grid/padding fixes */
   .ctaGrid {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
     padding: 0 var(--space-4);
   }
 

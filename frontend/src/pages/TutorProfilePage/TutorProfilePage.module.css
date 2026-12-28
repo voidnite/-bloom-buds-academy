@@ -1,0 +1,426 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   TutorProfilePage — individual tutor profile (/tutors/:slug)
+
+   A large, rounded deep-purple container holds the tutor photograph on one
+   side and their details on the other: white text for readability, gold
+   accents for highlights. Desktop: photo left, information right.
+   Mobile (≤900px): stacks vertically, design preserved.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.page {
+  width: 100%;
+  overflow-x: clip; /* clip (not hidden) — single main page scrollbar */
+}
+
+/* ─── Page header (lavender band above the profile) ──────────────────────── */
+
+.header {
+  background: linear-gradient(135deg, var(--color-lavender) 0%, var(--color-white) 100%);
+  padding: var(--space-14) 0 var(--space-10);
+}
+
+.headerInner {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.headerBadge {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-light) 100%);
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-purple);
+}
+
+.pageTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+  line-height: var(--line-height-tight);
+  margin: 0;
+}
+
+.pageIntro {
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+.backTop {
+  margin-top: var(--space-2);
+}
+
+/* ─── Profile section (white page background) ────────────────────────────── */
+
+.profileSection {
+  /* Top padding creates breathing room between the lavender header band
+     and the purple profile container. Bottom padding keeps it off the footer. */
+  padding: var(--space-12) 0 var(--space-16);
+  background-color: var(--color-white);
+}
+
+/* ─── The purple profile container ─────────────────────────────────────────── */
+
+.profileCard {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: clamp(var(--space-8), 4vw, var(--space-12));
+  align-items: center;
+  /* Sensible max-width so it never touches screen edges; horizontal margin
+     is auto (centred) and relies on the .container padding-inline for the
+     minimum side gap — currently 24px desktop → 16px ≤767px → 12px ≤479px. */
+  max-width: 1060px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #3C0B66 0%, #68409A 100%);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 24px 60px rgba(60, 11, 102, 0.35);
+  padding: clamp(var(--space-8), 5vw, var(--space-12));
+}
+
+/* ─── Photograph column ───────────────────────────────────────────────────── */
+
+.photoColumn {
+  min-width: 0;
+}
+
+.photoFrame {
+  position: relative;
+  margin: 0;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.photoFrame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;           /* portrait framing, professional crop */
+  height: auto;
+  object-fit: cover;
+  object-position: center top;   /* keeps faces framed */
+  border-radius: var(--radius-lg);
+}
+
+/* Branded placeholder until real tutor photographs are supplied */
+.photoPlaceholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(closest-side, rgba(245, 197, 66, 0.16), transparent),
+    linear-gradient(160deg, var(--color-lavender) 0%, var(--color-white) 100%);
+}
+
+.placeholderInitials {
+  width: 132px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-brand-purple) 0%, var(--color-brand-purple-light) 100%);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.04em;
+  box-shadow: var(--shadow-purple);
+}
+
+.placeholderIcon {
+  color: var(--color-brand-purple-light);
+  opacity: 0.85;
+}
+
+/* ─── Information column ──────────────────────────────────────────────────── */
+
+.infoColumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-brand-gold-light);
+}
+
+.tutorName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(var(--font-size-3xl), 3.5vw, var(--font-size-4xl));
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-white);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.roleBadge {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+}
+
+.roleBadge.roleFounder {
+  background: linear-gradient(135deg, var(--color-brand-gold) 0%, var(--color-brand-gold-light) 100%);
+  color: var(--color-dark-text);
+  border-color: transparent;
+}
+
+/* ─── Specialisations ─────────────────────────────────────────────────────── */
+
+.blockHeading {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-gold);
+}
+
+.specialList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.specialization {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  background: rgba(245, 197, 66, 0.18);
+  border: 1px solid rgba(245, 197, 66, 0.55);
+  white-space: nowrap;
+}
+
+/* ─── Biography ───────────────────────────────────────────────────────────── */
+
+.bioBlock {
+  min-width: 0;
+}
+
+.bio {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  color: rgba(255, 255, 255, 0.92);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: anywhere;
+}
+
+/* ─── Actions ─────────────────────────────────────────────────────────────── */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.actions .backButton,
+.actions .enquireButton {
+  align-self: flex-start;
+}
+
+/* ─── More tutors quick navigation ────────────────────────────────────────── */
+
+.moreTutors {
+  /* max-width matches the profile card so the two sections align horizontally */
+  max-width: 1060px;
+  margin: var(--space-12) auto 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.moreHeading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+}
+
+.moreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.moreLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-brand-gold);
+  border-radius: var(--radius-xl);
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(104, 64, 154, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.moreLink:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(60, 11, 102, 0.18);
+}
+
+.moreName {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-purple);
+}
+
+.moreRole {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.viewAll {
+  justify-self: start;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+
+/* Stack photo above information */
+@media (max-width: 900px) {
+  .profileCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+
+  /* Cap the stacked photograph so it stays prominent but balanced */
+  .photoFrame {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .infoColumn {
+    text-align: left; /* details read naturally below the photo */
+  }
+
+  .tutorName {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    padding: var(--space-10) 0 var(--space-8);
+  }
+
+  .pageTitle {
+    font-size: var(--font-size-2xl);
+  }
+
+  .pageIntro {
+    font-size: var(--font-size-base);
+  }
+
+  .profileSection {
+    padding: var(--space-8) 0 var(--space-10);
+  }
+
+  .profileCard {
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+  }
+
+  .bio {
+    font-size: var(--font-size-base);
+  }
+
+  .moreTutors {
+    margin-top: var(--space-8);
+  }
+
+  .moreGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions .backButton,
+  .actions .enquireButton {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+@media (max-width: 479px) {
+  .placeholderInitials {
+    width: 104px;
+    height: 104px;
+    font-size: var(--font-size-2xl);
+  }
+
+  .photoFrame {
+    padding: var(--space-2);
+  }
+
+  .moreLink {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoFrame,
+  .moreLink {
+    transition: none;
+  }
+
+  .photoFrame:hover,
+  .moreLink:hover {
+    transform: none;
+  }
+}

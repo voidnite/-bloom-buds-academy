@@ -25,30 +25,29 @@
   width: 100%;
 }
 
-/* ─── THREE-COLUMN GRID: logo | nav | CTA/hamburger ─────────────────────────
-   auto columns on the sides mean the logo and right slot never bleed into
-   the centre; the centre track absorbs all remaining space and centres links.
-   gap is tight so the logo + wordmark don't crowd the links at mid-widths.  */
+/* ─── THREE-COLUMN FLEX: logo | nav | CTA/hamburger ─────────────────────────
+   space-between pushes logo to the far left and CTA/hamburger to the far
+   right, with the navigation sitting naturally in between. The logo and CTA
+   are flex-shrink:0 so only the navigation compresses when space is tight.  */
 .container {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
   align-items: center;
-  gap: clamp(8px, 2vw, 24px);
+  justify-content: space-between;
+  gap: 0;
   max-width: 1800px;
-  height: clamp(64px, 8vw, 88px); /* fluid height: 64px at 800px, 88px at 1100px+ */
+  height: clamp(64px, 8vw, 88px);
   margin-inline: auto;
-  padding-inline: clamp(12px, 3vw, 32px);
+  padding-inline: clamp(16px, 3vw, 48px);
   width: 100%;
   box-sizing: border-box;
 }
 
 /* ─── LOGO ───────────────────────────────────────────────────────────────── */
 .logoWrapper {
-  grid-column: 1;
   display: flex;
   align-items: center;
-  min-width: 0;
   flex-shrink: 0;
+  min-width: 0;
 }
 
 .logoWrapper a {
@@ -90,11 +89,11 @@
   justify-content: center;
   gap: clamp(2px, 0.6vw, 10px);
   margin: 0;
-  padding: 0;
+  /* Even horizontal space between logo and CTA without being glued to either */
+  padding: 0 clamp(8px, 1.5vw, 24px);
+  flex: 1;
   flex-shrink: 1;
   min-width: 0;
-  grid-column: 2;
-  justify-self: center;
 }
 
 .navLink {
@@ -125,15 +124,10 @@
 }
 
 /* ─── DESKTOP CTA BUTTON ─────────────────────────────────────────────────── */
-/* The shared Button component's md size renders at font-size-base (16px).
-   The navbar previously raised the CTA text to 18px, widening the button and
-   contributing to the right-side overlap over the FAQ link; it is restored
-   to the component's standard 16px md size, scoped to this slot only.      */
 .ctaDesktop {
   display: none; /* enabled with the desktop menu */
   flex-shrink: 0;
-  grid-column: 3;
-  justify-self: end;
+  margin-left: clamp(8px, 1vw, 16px);
 }
 
 .ctaDesktop :global(.button),
@@ -156,9 +150,8 @@
   color: var(--color-text);
   cursor: pointer;
   border-radius: var(--radius-md);
-  grid-column: 3;
-  justify-self: end;
-  touch-action: manipulation; /* reliable tap on mobile */
+  margin-left: auto;
+  touch-action: manipulation;
 }
 
 .mobileMenuToggle:hover {
@@ -225,9 +218,10 @@
 
 /* ─── BREAKPOINTS ────────────────────────────────────────────────────────── */
 
-/* Full desktop nav (links + Enquire Now CTA) — only where the whole row's
-   minimum width genuinely fits: logo lockup + eight links + button.       */
-@media (min-width: 1400px) {
+/* Full desktop nav (links + Enquire Now CTA) at ≥1150px.
+   The flex layout with space-between handles all widths above this threshold:
+   logo on the left, nav centred, CTA on the right, no overlap.             */
+@media (min-width: 1150px) {
   .desktopMenu {
     display: flex;
   }
@@ -241,22 +235,8 @@
   }
 }
 
-/* Links-only band: nav links render without the CTA button to preserve
-   breathing room; the CTA remains available via routes and the drawer.   */
-@media (min-width: 1150px) and (max-width: 1399px) {
-  .desktopMenu {
-    display: flex;
-  }
-
-  .mobileMenuToggle {
-    display: none;
-  }
-
-  /* ctaDesktop stays hidden — frees ~150px so links never crowd the logo */
-}
-
-/* Below 1150px the existing mobile/tablet pattern takes over early — the
-   hamburger drawer — so no link can ever overlap the brand or button.    */
+/* Below 1150px the hamburger drawer takes over so no link can ever
+   overlap the brand or button.                                              */
 
 /* At ≤1149px show the wordmark but cap its size tightly so it fits
    alongside the symbol and hamburger even at 320px.

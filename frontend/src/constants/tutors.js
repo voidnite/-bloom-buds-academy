@@ -108,7 +108,7 @@ export const TUTORS = [
       'Exam Preparation',
     ],
     bio: 'Knowledgeable, results-focused educator helping learners excel in English, Mathematics and Science. Committed to subject mastery, critical thinking and exam confidence, particularly for upper school and GCSE students.',
-    image: '',
+    image: '/images/Mr%20Akinwale.jpeg',
   },
 ];
 

@@ -6,41 +6,49 @@
  * Runs as a Vite plugin during `npm run build`. After Vite has written all
  * output files to dist/, this plugin:
  *
- *   1. Queries the Supabase `blog_posts` table for every published article,
- *      using the public anon key (same key already embedded in the bundle).
- *      No service-role key or secrets are needed — the existing RLS policy
- *      `blog_posts_public_read` already restricts the result set to rows
- *      where status = 'published', so drafts, unpublished and deleted posts
- *      are invisible at the database level regardless of what the query asks.
+ *   1. Queries the Supabase `blog_posts` table for every published article
+ *      using paginated Range requests (500 rows per page) so the 1,000-row
+ *      PostgREST default cap never silently truncates the result set.
  *
  *   2. Combines the fetched article slugs / dates with the fixed static URLs
  *      (homepage, about, programmes, tutors, tutors/:slug, blog, register,
  *      contact) to build a complete <urlset>.
  *
- *   3. Writes the final XML to dist/sitemap.xml, overwriting any static copy
- *      that Vite may have copied from public/.
+ *   3. Writes the final XML to dist/sitemap.xml.
  *
  * Credentials:
- *   The plugin reads VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY from the
- *   Vite config's loadEnv result (identical to what the browser bundle uses).
- *   On Vercel these must be set in Project Settings → Environment Variables.
- *   If either variable is absent (e.g. a fork without .env), the plugin
- *   logs a clear warning and falls back to a static-only sitemap — it never
- *   throws or breaks the build.
+ *   The plugin reads VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY from
+ *   process.env (Vite injects VITE_* vars during the build; Vercel exposes
+ *   them from Project Settings → Environment Variables).
  *
- * No new npm dependencies are introduced. The Supabase query uses a plain
- * fetch() call (available in Node 18+, which Vercel provides) so the browser
- * SDK is not imported in the build script.
+ *   Behaviour when credentials are absent or Supabase fails:
+ *     • CI / Vercel build (process.env.CI is set): throws an error so the
+ *       deployment fails loudly rather than silently publishing an incomplete
+ *       sitemap. The error message names exactly what must be fixed.
+ *     • Local development (no CI env var): falls back gracefully to a
+ *       static-only sitemap and logs a prominent warning. The build succeeds
+ *       so local work is not disrupted.
+ *
+ * Security:
+ *   Only the publishable anon key is used. No service-role key is read,
+ *   referenced, or required. The existing RLS policy `blog_posts_public_read`
+ *   (migration 0006) independently enforces status = 'published' at the
+ *   database level.
+ *
+ * No new npm dependencies are introduced.
  */
 
 import { writeFileSync } from 'fs';
-import { resolve } from 'path';
+import { resolve }       from 'path';
 
-const BASE_URL = 'https://bloom-buds-academy.vercel.app';
+// ─── Constants ────────────────────────────────────────────────────────────────
+
+const BASE_URL   = 'https://bloom-buds-academy.vercel.app';
+const PAGE_SIZE  = 500;   // rows per paginated Range request
+const LOG_PREFIX = '[vite-plugin-sitemap]';
 
 // ─── Static URLs ─────────────────────────────────────────────────────────────
-// These never change between builds. lastmod is the ISO date of the most
-// recent meaningful content change — update when page content changes.
+// These never change between builds. Update lastmod when page content changes.
 const STATIC_URLS = [
   { loc: '/',                               lastmod: '2026-12-25', changefreq: 'weekly',  priority: '1.0' },
   { loc: '/about',                          lastmod: '2026-12-25', changefreq: 'monthly', priority: '0.8' },
@@ -60,39 +68,29 @@ const STATIC_URLS = [
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-/**
- * isoDate — returns a YYYY-MM-DD string from any date value.
- * Falls back to today's date if the value is falsy or unparseable.
- */
+/** Returns a YYYY-MM-DD string; falls back to today on falsy / unparseable input. */
 function isoDate(value) {
   if (!value) return new Date().toISOString().slice(0, 10);
   try {
     const d = new Date(value);
-    if (Number.isNaN(d.getTime())) throw new Error('invalid');
+    if (Number.isNaN(d.getTime())) throw new Error('invalid date');
     return d.toISOString().slice(0, 10);
   } catch {
     return new Date().toISOString().slice(0, 10);
   }
 }
 
-/**
- * escapeXml — escapes the five XML special characters in a URL string.
- * In practice Supabase slugs are constrained to [a-z0-9-] by a CHECK
- * constraint, so this is purely defensive.
- */
+/** Escapes the five XML special characters. Purely defensive — slugs are [a-z0-9-]. */
 function escapeXml(str) {
   return String(str || '')
-    .replace(/&/g,  '&amp;')
-    .replace(/</g,  '&lt;')
-    .replace(/>/g,  '&gt;')
-    .replace(/"/g,  '&quot;')
-    .replace(/'/g,  '&apos;');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
-/**
- * buildXml — assembles the final sitemap XML from combined URL entries.
- * @param {Array<{loc:string, lastmod:string, changefreq:string, priority:string}>} urls
- */
+/** Assembles the final sitemap XML from an array of URL entry objects. */
 function buildXml(urls) {
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -100,7 +98,6 @@ function buildXml(urls) {
     '',
     '  <!-- Generated at build time by vite-plugin-sitemap.js -->',
     '',
-    '  <!-- ── Static public pages ──────────────────────────────────────── -->',
   ];
 
   for (const url of urls) {
@@ -118,48 +115,109 @@ function buildXml(urls) {
   return lines.join('\n');
 }
 
-// ─── Supabase query (plain fetch — no browser SDK in build context) ───────────
+/** Basic XML structure sanity check — catches malformed output before writing. */
+function validateXml(xml) {
+  if (!xml.startsWith('<?xml')) throw new Error('XML declaration missing.');
+  if (!xml.includes('<urlset')) throw new Error('<urlset> element missing.');
+  if (!xml.includes('</urlset>')) throw new Error('</urlset> closing tag missing.');
+  if (!xml.includes(`${BASE_URL}/`)) throw new Error('No homepage URL found in sitemap.');
+}
+
+// ─── Paginated Supabase fetch ─────────────────────────────────────────────────
 
 /**
- * fetchPublishedSlugs — queries Supabase REST API for all published posts,
- * returning an array of { slug, updated_at, published_at } objects.
+ * fetchAllPublishedSlugs — retrieves every published post using Range-header
+ * pagination so the PostgREST 1,000-row default cap is never the limiting
+ * factor, regardless of how many articles are published.
  *
- * Uses the public anon key; RLS ensures only published rows are returned.
- * Returns [] on any network or parse error (never throws — build continues).
+ * PostgREST pagination via Range header:
+ *   Request:  Range: 0-499        → first 500 rows
+ *   Request:  Range: 500-999      → next 500 rows
+ *   …and so on until a page returns fewer rows than PAGE_SIZE (last page).
+ *
+ * HTTP status codes:
+ *   206 Partial Content — more rows exist beyond this page (loop continues).
+ *   200 OK              — this is the last page (loop ends after this page).
+ *   416 Range Not Satisfiable — offset is past the end; no more rows.
+ *
+ * The `Prefer: count=none` header stops PostgREST from running a COUNT(*)
+ * on every page, keeping requests fast.
+ *
+ * Returns an array of { slug, updated_at, published_at } objects.
+ * Throws on any HTTP error (non-2xx / non-416) so callers can decide whether
+ * to fail the build or fall back.
+ *
+ * @param {string} supabaseUrl
+ * @param {string} anonKey
+ * @returns {Promise<Array<{slug:string, updated_at:string, published_at:string}>>}
  */
-async function fetchPublishedSlugs(supabaseUrl, anonKey) {
-  const url =
+async function fetchAllPublishedSlugs(supabaseUrl, anonKey) {
+  const baseUrl =
     `${supabaseUrl}/rest/v1/blog_posts` +
     `?select=slug,published_at,updated_at` +
     `&status=eq.published` +
     `&order=published_at.desc`;
 
-  try {
-    const res = await fetch(url, {
-      headers: {
-        apikey:        anonKey,
-        Authorization: `Bearer ${anonKey}`,
-        Accept:        'application/json',
-      },
+  const headers = {
+    apikey:        anonKey,
+    Authorization: `Bearer ${anonKey}`,
+    Accept:        'application/json',
+    Prefer:        'count=none',  // skip COUNT(*) for speed
+  };
+
+  const allRows = [];
+  let offset = 0;
+  let page   = 1;
+
+  // eslint-disable-next-line no-constant-condition
+  while (true) {
+    const rangeStart = offset;
+    const rangeEnd   = offset + PAGE_SIZE - 1;
+
+    console.log(
+      `${LOG_PREFIX} Fetching page ${page} ` +
+      `(rows ${rangeStart}–${rangeEnd})…`
+    );
+
+    const res = await fetch(baseUrl, {
+      headers: { ...headers, Range: `${rangeStart}-${rangeEnd}` },
     });
 
+    // 416 means the Range start is past the end of the result set — done.
+    if (res.status === 416) {
+      console.log(`${LOG_PREFIX} Page ${page}: range past end — all pages fetched.`);
+      break;
+    }
+
     if (!res.ok) {
-      console.warn(
-        `[vite-plugin-sitemap] Supabase responded ${res.status} — ` +
-        `sitemap will contain static URLs only.`
+      // Any other non-2xx is a genuine error.
+      const body = await res.text().catch(() => '');
+      throw new Error(
+        `Supabase returned HTTP ${res.status} on page ${page}. ` +
+        `Response: ${body.slice(0, 200)}`
       );
-      return [];
     }
 
     const rows = await res.json();
-    return Array.isArray(rows) ? rows : [];
-  } catch (err) {
-    console.warn(
-      `[vite-plugin-sitemap] Could not reach Supabase (${err.message}) — ` +
-      `sitemap will contain static URLs only.`
-    );
-    return [];
+
+    if (!Array.isArray(rows)) {
+      throw new Error(
+        `Supabase returned an unexpected response format on page ${page} ` +
+        `(expected JSON array).`
+      );
+    }
+
+    console.log(`${LOG_PREFIX} Page ${page}: received ${rows.length} row(s).`);
+    allRows.push(...rows);
+
+    // If this page is shorter than PAGE_SIZE, it's the last page.
+    if (rows.length < PAGE_SIZE) break;
+
+    offset += PAGE_SIZE;
+    page   += 1;
   }
+
+  return allRows;
 }
 
 // ─── Plugin export ────────────────────────────────────────────────────────────
@@ -168,42 +226,119 @@ export default function sitemapPlugin() {
   return {
     name: 'bloom-buds-sitemap',
 
-    // closeBundle runs after Vite has written all files to dist/, so we can
-    // safely overwrite dist/sitemap.xml (which Vite copied from public/).
+    // closeBundle runs after Vite has written all output files to dist/.
     async closeBundle() {
-      // Read credentials from process.env — Vite injects VITE_* vars here
-      // during the build, identical to what it bakes into the browser bundle.
-      const supabaseUrl  = process.env.VITE_SUPABASE_URL  || '';
-      const anonKey      = process.env.VITE_SUPABASE_ANON_KEY || '';
+
+      // Detect CI / production build context.
+      // Vercel sets CI=1; GitHub Actions sets CI=true.
+      // Locally, CI is typically unset.
+      const isCI = Boolean(process.env.CI);
+
+      const supabaseUrl = (process.env.VITE_SUPABASE_URL   || '').trim();
+      const anonKey     = (process.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
       let articleEntries = [];
+      let fetchSucceeded = false;
 
+      // ── Credentials check ────────────────────────────────────────────────
       if (!supabaseUrl || !anonKey) {
-        console.warn(
-          '[vite-plugin-sitemap] VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY ' +
-          'is not set — sitemap will contain static URLs only. ' +
-          'Set these in Vercel Project Settings → Environment Variables.'
-        );
-      } else {
-        console.log('[vite-plugin-sitemap] Fetching published blog posts from Supabase…');
-        const rows = await fetchPublishedSlugs(supabaseUrl, anonKey);
+        const missingVars = [
+          !supabaseUrl  && 'VITE_SUPABASE_URL',
+          !anonKey      && 'VITE_SUPABASE_ANON_KEY',
+        ].filter(Boolean).join(', ');
 
-        articleEntries = rows
-          .filter((row) => typeof row.slug === 'string' && row.slug.length > 0)
-          .map((row) => ({
+        const msg =
+          `${LOG_PREFIX} ══════════════════════════════════════════════════\n` +
+          `${LOG_PREFIX} MISSING ENVIRONMENT VARIABLE(S): ${missingVars}\n` +
+          `${LOG_PREFIX} The sitemap cannot include published blog articles.\n` +
+          `${LOG_PREFIX} Fix: set ${missingVars} in\n` +
+          `${LOG_PREFIX}   Vercel → Project Settings → Environment Variables\n` +
+          `${LOG_PREFIX} ══════════════════════════════════════════════════`;
+
+        if (isCI) {
+          // Production / Vercel: fail the build so the incomplete sitemap is
+          // never silently published. The error message tells exactly what
+          // to fix and where.
+          throw new Error(
+            `\n${msg}\n` +
+            `Build aborted: sitemap generation requires Supabase credentials ` +
+            `in CI/production builds. Set the missing variable(s) in ` +
+            `Vercel Project Settings → Environment Variables and redeploy.`
+          );
+        } else {
+          // Local development: warn prominently and fall back to static-only.
+          console.warn(msg);
+          console.warn(
+            `${LOG_PREFIX} Falling back to static-only sitemap (14 URLs). ` +
+            `This is acceptable locally but would fail in a CI build.`
+          );
+        }
+      } else {
+        // ── Fetch with pagination ───────────────────────────────────────────
+        console.log(
+          `${LOG_PREFIX} ══════════════════════════════════════════════════`
+        );
+        console.log(`${LOG_PREFIX} Fetching published blog articles from Supabase…`);
+        console.log(`${LOG_PREFIX} Supabase project: ${supabaseUrl}`);
+        console.log(`${LOG_PREFIX} Page size: ${PAGE_SIZE} rows`);
+
+        try {
+          const rows = await fetchAllPublishedSlugs(supabaseUrl, anonKey);
+
+          // Filter out any rows with a missing or invalid slug before mapping.
+          const validRows = rows.filter(
+            (row) => typeof row.slug === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(row.slug)
+          );
+
+          if (validRows.length !== rows.length) {
+            console.warn(
+              `${LOG_PREFIX} WARNING: ${rows.length - validRows.length} row(s) had ` +
+              `invalid or missing slugs and were excluded from the sitemap.`
+            );
+          }
+
+          articleEntries = validRows.map((row) => ({
             loc:        `/blog/${row.slug}`,
-            // Prefer updated_at over published_at for lastmod so edits are reflected.
+            // Prefer updated_at over published_at so edits are reflected.
             lastmod:    isoDate(row.updated_at || row.published_at),
             changefreq: 'monthly',
             priority:   '0.6',
           }));
 
-        console.log(
-          `[vite-plugin-sitemap] ${articleEntries.length} published article(s) added to sitemap.`
-        );
+          fetchSucceeded = true;
+
+          console.log(
+            `${LOG_PREFIX} ✓ Retrieved ${rows.length} published article(s) ` +
+            `(${articleEntries.length} valid, included in sitemap).`
+          );
+        } catch (err) {
+          const msg =
+            `${LOG_PREFIX} ══════════════════════════════════════════════════\n` +
+            `${LOG_PREFIX} SUPABASE FETCH FAILED: ${err.message}\n` +
+            `${LOG_PREFIX} ══════════════════════════════════════════════════`;
+
+          if (isCI) {
+            // Production: fail loudly — do not silently publish an incomplete sitemap.
+            throw new Error(
+              `\n${msg}\n` +
+              `Build aborted: could not fetch published articles from Supabase. ` +
+              `Check the Vercel build log for the HTTP status and response above. ` +
+              `Verify VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are correct ` +
+              `in Vercel Project Settings → Environment Variables.`
+            );
+          } else {
+            // Local: warn and fall back.
+            console.warn(msg);
+            console.warn(
+              `${LOG_PREFIX} Falling back to static-only sitemap. ` +
+              `This would fail a CI build.`
+            );
+          }
+        }
       }
 
-      // Insert article entries right after the /blog listing URL.
+      // ── Assemble final URL list ─────────────────────────────────────────
+      // Article entries are inserted immediately after the /blog listing URL.
       const blogIdx = STATIC_URLS.findIndex((u) => u.loc === '/blog');
       const allUrls = [
         ...STATIC_URLS.slice(0, blogIdx + 1),
@@ -211,10 +346,38 @@ export default function sitemapPlugin() {
         ...STATIC_URLS.slice(blogIdx + 1),
       ];
 
+      // ── Build and validate XML ──────────────────────────────────────────
       const xml = buildXml(allUrls);
+
+      try {
+        validateXml(xml);
+      } catch (validationErr) {
+        throw new Error(
+          `${LOG_PREFIX} Generated XML failed validation: ${validationErr.message}`
+        );
+      }
+
+      // ── Write output ────────────────────────────────────────────────────
       const outPath = resolve('dist', 'sitemap.xml');
       writeFileSync(outPath, xml, 'utf8');
-      console.log(`[vite-plugin-sitemap] sitemap.xml written to ${outPath}`);
+
+      const totalUrls    = allUrls.length;
+      const staticCount  = STATIC_URLS.length;
+      const articleCount = articleEntries.length;
+
+      console.log(
+        `${LOG_PREFIX} ══════════════════════════════════════════════════`
+      );
+      console.log(`${LOG_PREFIX} sitemap.xml written to: ${outPath}`);
+      console.log(`${LOG_PREFIX} Total URLs in sitemap : ${totalUrls}`);
+      console.log(`${LOG_PREFIX}   Static pages        : ${staticCount}`);
+      console.log(
+        `${LOG_PREFIX}   Blog articles       : ${articleCount}` +
+        (!fetchSucceeded && supabaseUrl ? ' (fetch failed — static only)' : '')
+      );
+      console.log(
+        `${LOG_PREFIX} ══════════════════════════════════════════════════`
+      );
     },
   };
 }

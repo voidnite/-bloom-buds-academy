@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- ── Core pages ──────────────────────────────────────────────────────── -->
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/about</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/programmes</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/tutors</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ── Individual tutor profiles ────────────────────────────────────────── -->
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/tutors/ms-thonia</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/tutors/mrs-elizabeth-adeoye</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/tutors/ms-emilia-obot</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/tutors/ms-unwanaobong-udofia</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/tutors/mrs-ogunremi</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/tutors/mrs-bassey</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/tutors/mr-akinwale</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ── Blog / Resources listing ─────────────────────────────────────────── -->
+  <!-- Individual article URLs are added via Google Search Console URL        -->
+  <!-- Inspection as articles are published — dynamic slugs are not known     -->
+  <!-- at build time and are therefore not listed here as static entries.     -->
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/blog</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ── Enquiry and Contact ───────────────────────────────────────────────── -->
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/register</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://bloom-buds-academy.vercel.app/contact</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ── Intentionally excluded ───────────────────────────────────────────── -->
+  <!-- /admin/*        — private, auth-protected                              -->
+  <!-- /resources      — 301 redirect to /blog                               -->
+  <!-- /services       — 301 redirect to /                                   -->
+  <!-- /testimonials   — 301 redirect to /                                   -->
+  <!-- /#how-it-works  — hash anchor on homepage, not a separate URL         -->
+  <!-- /#faq           — hash anchor on homepage, not a separate URL         -->
+  <!-- /blog/:slug     — dynamic; listed individually in Search Console      -->
+
+</urlset>

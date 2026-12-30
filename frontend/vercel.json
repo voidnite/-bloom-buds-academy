@@ -2,6 +2,11 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/resources",    "destination": "/blog", "permanent": true },
+    { "source": "/services",     "destination": "/",     "permanent": true },
+    { "source": "/testimonials", "destination": "/",     "permanent": true }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

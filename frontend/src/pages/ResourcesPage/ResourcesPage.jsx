@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Home, Calculator, Sprout, Newspaper, Sparkles } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import useScrollReveal from '@/hooks/useScrollReveal';
+import useSEO, { BASE_URL } from '@/hooks/useSEO';
 import { fetchPublishedPosts } from '@/services/blogService';
 import styles from './ResourcesPage.module.css';
 
@@ -40,6 +41,17 @@ function formatPublishedDate(value) {
 
 function ResourcesPage() {
   useScrollReveal();
+
+  useSEO({
+    title:       'Learning Resources — Bloom Buds Academy Blog',
+    description: 'Helpful articles, learning tips and educational resources from Bloom Buds Academy to support your child\'s development at home and at school.',
+    canonical:   `${BASE_URL}/blog`,
+    og: {
+      title:       'Learning Resources — Bloom Buds Academy',
+      description: 'Helpful articles and educational resources from Bloom Buds Academy to support your child\'s learning journey.',
+      url:         `${BASE_URL}/blog`,
+    },
+  });
 
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);

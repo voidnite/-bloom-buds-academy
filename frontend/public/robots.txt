@@ -1,0 +1,18 @@
+# Bloom Buds Academy — robots.txt
+# https://bloom-buds-academy.vercel.app/
+#
+# Allow all legitimate search engine crawlers to index public pages.
+# The /admin/ path is explicitly disallowed to prevent private admin
+# functionality from appearing in search results.
+#
+# IMPORTANT: robots.txt is a crawl directive, not a security mechanism.
+# The admin dashboard is protected by Supabase Auth and Row Level Security
+# regardless of this file.
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin
+
+# Canonical sitemap location
+Sitemap: https://bloom-buds-academy.vercel.app/sitemap.xml

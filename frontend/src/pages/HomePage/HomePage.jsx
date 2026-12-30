@@ -4,6 +4,7 @@ import { BookOpen, Users, UserCheck, TrendingUp, Globe, GraduationCap, Calculato
 import Button from '../../components/ui/Button/Button';
 import Card from '../../components/ui/Card/Card';
 import useScrollReveal from '../../hooks/useScrollReveal';
+import useSEO, { BASE_URL } from '../../hooks/useSEO';
 import { BRAND } from '../../constants/brand';
 import { TUTORS } from '../../constants/tutors';
 import styles from './HomePage.module.css';
@@ -26,6 +27,19 @@ import styles from './HomePage.module.css';
 function HomePage() {
   // Progressive section reveal on scroll (sections marked with data-reveal)
   useScrollReveal();
+
+  useSEO({
+    title:       'Bloom Buds Academy — Personalised Online Tutoring for Children',
+    description: 'Personalised one-to-one online tutoring for children. Helping learners build confidence in Literacy, Mathematics and Science. Enrol with Bloom Buds Academy today.',
+    canonical:   `${BASE_URL}/`,
+    og: {
+      title:       'Bloom Buds Academy — Personalised Online Tutoring for Children',
+      description: 'Personalised one-to-one online tutoring for children. Helping learners build confidence in Literacy, Mathematics and Science.',
+      url:         `${BASE_URL}/`,
+      image:       `${BASE_URL}/images/bloom-buds-hero.jpg`,
+      type:        'website',
+    },
+  });
 
   // Navbar section anchors (e.g. /#how-it-works, /#faq) navigate from any
   // page to Home, then smooth-scroll to the matching section. The delay runs
@@ -380,6 +394,8 @@ function HomePage() {
                     alt="Ms Thonia, Founder and Lead Tutor of Bloom Buds Academy"
                     className={styles.tutorsImage}
                     loading="lazy"
+                    width="480"
+                    height="560"
                   />
                 </figure>
               </div>

@@ -1,6 +1,7 @@
 import { Target, Eye, BookOpen, Sparkles } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import useScrollReveal from '@/hooks/useScrollReveal';
+import useSEO, { BASE_URL } from '@/hooks/useSEO';
 import styles from './AboutPage.module.css';
 
 /**
@@ -22,6 +23,17 @@ import styles from './AboutPage.module.css';
 function AboutPage() {
   // Progressive section reveal on scroll (sections marked with data-reveal)
   useScrollReveal();
+
+  useSEO({
+    title:       'About Us — Bloom Buds Academy',
+    description: 'Learn about Bloom Buds Academy — our mission to provide personalised online learning, our vision and our learner-centred teaching philosophy.',
+    canonical:   `${BASE_URL}/about`,
+    og: {
+      title:       'About Us — Bloom Buds Academy',
+      description: 'Learn about Bloom Buds Academy — our mission, vision and learner-centred teaching philosophy. Personalised online learning for every child.',
+      url:         `${BASE_URL}/about`,
+    },
+  });
 
   return (
     <div className={styles.page}>

@@ -1,0 +1,23 @@
+{
+  "name": "Bloom Buds Academy",
+  "short_name": "Bloom Buds",
+  "description": "Personalised online tutoring for children — Literacy, Mathematics, Science and Curriculum Support.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFFFFF",
+  "theme_color": "#3C0B66",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/bloom-buds-logo-transparent.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

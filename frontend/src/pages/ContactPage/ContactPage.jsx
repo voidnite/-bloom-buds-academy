@@ -2,6 +2,7 @@ import { Mail, MessageCircle, Video, Headset, Facebook, Instagram } from 'lucide
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import useScrollReveal from '@/hooks/useScrollReveal';
+import useSEO, { BASE_URL } from '@/hooks/useSEO';
 import { BRAND } from '@/constants/brand';
 import styles from './ContactPage.module.css';
 
@@ -20,6 +21,17 @@ import styles from './ContactPage.module.css';
 function ContactPage() {
   // Progressive section reveal on scroll (sections marked with data-reveal)
   useScrollReveal();
+
+  useSEO({
+    title:       'Contact Us — Bloom Buds Academy',
+    description: 'Get in touch with Bloom Buds Academy. Email us or message on WhatsApp. We would love to help your child begin their personalised online learning journey.',
+    canonical:   `${BASE_URL}/contact`,
+    og: {
+      title:       'Contact Us — Bloom Buds Academy',
+      description: 'Get in touch with Bloom Buds Academy. Email us or message on WhatsApp.',
+      url:         `${BASE_URL}/contact`,
+    },
+  });
 
   const whatsappUrl = `https://wa.me/234${BRAND.CONTACT.whatsapp}`;
 

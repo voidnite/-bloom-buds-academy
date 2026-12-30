@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, GraduationCap, Sparkles, Star } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import useScrollReveal from '@/hooks/useScrollReveal';
+import useSEO, { BASE_URL } from '@/hooks/useSEO';
 import { TUTORS, tutorInitials } from '@/constants/tutors';
 import styles from './TutorsPage.module.css';
 
@@ -73,6 +74,17 @@ function TutorCard({ tutor, featured = false }) {
 
 function TutorsPage() {
   useScrollReveal();
+
+  useSEO({
+    title:       'Our Tutors — Bloom Buds Academy',
+    description: 'Meet the dedicated tutors at Bloom Buds Academy. Subject specialists committed to helping every child make real progress through personalised online learning.',
+    canonical:   `${BASE_URL}/tutors`,
+    og: {
+      title:       'Our Tutors — Bloom Buds Academy',
+      description: 'Meet the dedicated tutors at Bloom Buds Academy — subject specialists committed to helping every child succeed.',
+      url:         `${BASE_URL}/tutors`,
+    },
+  });
 
   const founder = TUTORS.find((t) => t.founder);
   const rest = TUTORS.filter((t) => !t.founder);

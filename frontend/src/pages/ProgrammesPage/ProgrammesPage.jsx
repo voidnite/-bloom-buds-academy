@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import useScrollReveal from '@/hooks/useScrollReveal';
+import useSEO, { BASE_URL } from '@/hooks/useSEO';
 import { ROUTES } from '@/constants/routes';
 import styles from './ProgrammesPage.module.css';
 
@@ -142,6 +143,17 @@ function CurriculumIllustration() {
 function ProgrammesPage() {
   // Progressive section reveal on scroll (sections marked with data-reveal)
   useScrollReveal();
+
+  useSEO({
+    title:       'Our Programmes — Literacy, Maths, Science & Curriculum Support | Bloom Buds Academy',
+    description: 'Explore Bloom Buds Academy\'s personalised online learning programmes: Literacy, Mathematics, Science and Curriculum Support for primary and secondary learners.',
+    canonical:   `${BASE_URL}/programmes`,
+    og: {
+      title:       'Our Programmes — Bloom Buds Academy',
+      description: 'Personalised online learning programmes in Literacy, Mathematics, Science and Curriculum Support for children of all levels.',
+      url:         `${BASE_URL}/programmes`,
+    },
+  });
 
   const programmes = [
     {

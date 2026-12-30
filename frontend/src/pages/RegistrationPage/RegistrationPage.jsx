@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MessageCircle, Send, GraduationCap, User, Mail, Phone, Cake, Globe, BookOpen, BookMarked, ClipboardList, CalendarClock, UserCheck } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import useScrollReveal from '@/hooks/useScrollReveal';
+import useSEO, { BASE_URL } from '@/hooks/useSEO';
 import { submitEnquiry } from '@/services/enquiries';
 import { BRAND } from '@/constants/brand';
 import styles from './RegistrationPage.module.css';
@@ -85,6 +86,17 @@ function resolveFieldError(msg) {
 
 function RegistrationPage() {
   useScrollReveal();
+
+  useSEO({
+    title:       'Enrol Now — Bloom Buds Academy',
+    description: 'Ready to start? Submit your enrolment enquiry to Bloom Buds Academy. Tell us about your child and we will guide you through the next steps.',
+    canonical:   `${BASE_URL}/register`,
+    og: {
+      title:       'Enrol Now — Bloom Buds Academy',
+      description: 'Submit your enrolment enquiry to Bloom Buds Academy. Personalised online tutoring for children.',
+      url:         `${BASE_URL}/register`,
+    },
+  });
 
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});

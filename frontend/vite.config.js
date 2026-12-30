@@ -2,12 +2,19 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import sitemapPlugin from './vite-plugin-sitemap.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // Runs after every production build to generate a fresh dist/sitemap.xml
+    // that includes all currently published blog articles fetched from Supabase.
+    // Falls back to static-only URLs if Supabase credentials are unavailable.
+    sitemapPlugin(),
+  ],
 
   build: {
     // Do not remove the output directory before building — avoids Windows

@@ -218,7 +218,7 @@ function HomePage() {
     {
       question: 'Which curriculum do you follow?',
       answer:
-        'We support learners following British, American and Canadian curricula, tailoring lessons to their school requirements and academic needs.',
+        'We support learners across different countries and educational systems, including British, American, Canadian and other international curricula. Our lessons are tailored to the curriculum followed in your child\u2019s country, school requirements and individual academic needs.',
     },
     {
       question: 'How do you track my child\u2019s progress?',
@@ -239,31 +239,67 @@ function HomePage() {
 
   return (
     <div className={styles.page}>
-      {/* Hero Section - Approved Content */}
+      {/* Hero Section - Client-approved redesign */}
       <section className={styles.hero}>
-        <span className={`${styles.heroShape} ${styles.heroShapeA}`} aria-hidden="true" />
-        <span className={`${styles.heroShape} ${styles.heroShapeB}`} aria-hidden="true" />
+        {/* Decorative brand accent shapes */}
+        <span className={`${styles.heroAccentA}`} aria-hidden="true" />
+        <span className={`${styles.heroAccentB}`} aria-hidden="true" />
+
         <div className="container">
-          <div className={styles.heroContent}>
-            <h1 className={styles.heroTitle}>
-              Helping Every Child Grow into a Confident Learner
-            </h1>
-            <p className={styles.heroDescription}>
-              At Bloom Buds Academy, we provide personalised online learning experiences that help children
-              build strong foundations, develop essential skills and become confident, independent learners.
-              Through engaging one-to-one lessons and carefully matched tutors, we support each child's
-              individual learning journey.
-            </p>
-            <div className={styles.heroCta}>
-              <Button as={Link} to="/register" size="lg" className={styles.heroCtaPrimary}>
-                <MessageCircle size={18} aria-hidden="true" />
-                Enquire About Lessons
-              </Button>
-              <Button as={Link} to="/programmes" variant="outline" size="lg" onDark={true}>
-                <ArrowRight size={18} aria-hidden="true" />
-                Discover Our Programmes
-              </Button>
+          <div className={styles.heroInner}>
+
+            {/* Left column — headline, description, CTAs */}
+            <div className={styles.heroContent}>
+              <h1 className={styles.heroTitle}>
+                Personalised Online Tutoring That Helps Every Child Thrive.
+              </h1>
+              <p className={styles.heroDescription}>
+                At Bloom Buds Academy, we provide personalised online learning experiences that help children
+                build strong foundations, develop essential skills and become confident, independent learners.
+                Through engaging one-to-one lessons and carefully matched tutors, we support each child's
+                individual learning journey.
+              </p>
+              <div className={styles.heroCta}>
+                <Button as={Link} to="/register" size="lg" className={styles.heroCtaPrimary}>
+                  <MessageCircle size={18} aria-hidden="true" />
+                  Enquire About Lessons
+                </Button>
+                <Button as={Link} to="/programmes" variant="outline" size="lg">
+                  <ArrowRight size={18} aria-hidden="true" />
+                  Discover Our Programmes
+                </Button>
+              </div>
             </div>
+
+            {/* Right column — image area ready for client's chosen photograph */}
+            <div className={styles.heroImageColumn} aria-hidden="true">
+              <div className={styles.heroImageFrame}>
+                {/*
+                  IMAGE PLACEHOLDER — client will supply the hero photograph.
+                  Preferred direction: tutor teaching a child online, child
+                  engaging in a virtual lesson, or children learning with a
+                  laptop / tablet.
+
+                  To add the image:
+                    1. Place the file in frontend/public/images/
+                    2. Replace this <div> with:
+                         <img
+                           src="/images/your-chosen-filename.jpg"
+                           alt="A child engaged in a personalised online lesson with a Bloom Buds Academy tutor"
+                           className={styles.heroImage}
+                           loading="eager"
+                           width="560"
+                           height="460"
+                         />
+                    3. Remove the heroImagePlaceholder <div> below.
+                */}
+                <div className={styles.heroImagePlaceholder}>
+                  <GraduationCap size={56} aria-hidden="true" />
+                  <p>Hero image coming soon</p>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>

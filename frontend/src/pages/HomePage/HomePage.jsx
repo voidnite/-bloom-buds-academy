@@ -271,32 +271,17 @@ function HomePage() {
               </div>
             </div>
 
-            {/* Right column — image area ready for client's chosen photograph */}
-            <div className={styles.heroImageColumn} aria-hidden="true">
+            {/* Right column — hero photograph */}
+            <div className={styles.heroImageColumn}>
               <div className={styles.heroImageFrame}>
-                {/*
-                  IMAGE PLACEHOLDER — client will supply the hero photograph.
-                  Preferred direction: tutor teaching a child online, child
-                  engaging in a virtual lesson, or children learning with a
-                  laptop / tablet.
-
-                  To add the image:
-                    1. Place the file in frontend/public/images/
-                    2. Replace this <div> with:
-                         <img
-                           src="/images/your-chosen-filename.jpg"
-                           alt="A child engaged in a personalised online lesson with a Bloom Buds Academy tutor"
-                           className={styles.heroImage}
-                           loading="eager"
-                           width="560"
-                           height="460"
-                         />
-                    3. Remove the heroImagePlaceholder <div> below.
-                */}
-                <div className={styles.heroImagePlaceholder}>
-                  <GraduationCap size={56} aria-hidden="true" />
-                  <p>Hero image coming soon</p>
-                </div>
+                <img
+                  src="/images/hero-image.webp"
+                  alt="Online tutor teaching a child during a virtual lesson"
+                  className={styles.heroImage}
+                  loading="eager"
+                  width="560"
+                  height="420"
+                />
               </div>
             </div>
 

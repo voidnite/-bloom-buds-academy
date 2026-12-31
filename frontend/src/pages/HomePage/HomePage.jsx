@@ -239,52 +239,32 @@ function HomePage() {
 
   return (
     <div className={styles.page}>
-      {/* Hero Section - Client-approved redesign */}
+      {/* Hero Section — full-background photograph */}
       <section className={styles.hero}>
-        {/* Decorative brand accent shapes */}
-        <span className={`${styles.heroAccentA}`} aria-hidden="true" />
-        <span className={`${styles.heroAccentB}`} aria-hidden="true" />
+        <span className={styles.heroAccentA} aria-hidden="true" />
+        <span className={styles.heroAccentB} aria-hidden="true" />
 
         <div className="container">
-          <div className={styles.heroInner}>
-
-            {/* Left column — headline, description, CTAs */}
-            <div className={styles.heroContent}>
-              <h1 className={styles.heroTitle}>
-                Personalised Online Tutoring That Helps Every Child Thrive.
-              </h1>
-              <p className={styles.heroDescription}>
-                At Bloom Buds Academy, we provide personalised online learning experiences that help children
-                build strong foundations, develop essential skills and become confident, independent learners.
-                Through engaging one-to-one lessons and carefully matched tutors, we support each child's
-                individual learning journey.
-              </p>
-              <div className={styles.heroCta}>
-                <Button as={Link} to="/register" size="lg" className={styles.heroCtaPrimary}>
-                  <MessageCircle size={18} aria-hidden="true" />
-                  Enquire About Lessons
-                </Button>
-                <Button as={Link} to="/programmes" variant="outline" size="lg">
-                  <ArrowRight size={18} aria-hidden="true" />
-                  Discover Our Programmes
-                </Button>
-              </div>
+          <div className={styles.heroContent}>
+            <h1 className={styles.heroTitle}>
+              Personalised Online Tutoring That Helps Every Child Thrive.
+            </h1>
+            <p className={styles.heroDescription}>
+              At Bloom Buds Academy, we provide personalised online learning experiences that help children
+              build strong foundations, develop essential skills and become confident, independent learners.
+              Through engaging one-to-one lessons and carefully matched tutors, we support each child's
+              individual learning journey.
+            </p>
+            <div className={styles.heroCta}>
+              <Button as={Link} to="/register" size="lg" className={styles.heroCtaPrimary}>
+                <MessageCircle size={18} aria-hidden="true" />
+                Enquire About Lessons
+              </Button>
+              <Button as={Link} to="/programmes" variant="outline" size="lg" onDark={true}>
+                <ArrowRight size={18} aria-hidden="true" />
+                Discover Our Programmes
+              </Button>
             </div>
-
-            {/* Right column — hero photograph */}
-            <div className={styles.heroImageColumn}>
-              <div className={styles.heroImageFrame}>
-                <img
-                  src="/images/hero-image.webp"
-                  alt="Online tutor teaching a child during a virtual lesson"
-                  className={styles.heroImage}
-                  loading="eager"
-                  width="560"
-                  height="420"
-                />
-              </div>
-            </div>
-
           </div>
         </div>
       </section>

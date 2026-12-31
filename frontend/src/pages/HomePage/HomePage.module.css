@@ -33,9 +33,10 @@
 /* ====================== */
 
 /*
-  Full-bleed background photograph — no overlay.
-  Text-shadow on the headline and description provides legibility
-  directly against the photograph without covering it.
+  Full-bleed background photograph with a purple-tinted dark overlay
+  so text remains clearly readable without making the image too dark.
+  The overlay is a ::before pseudo-element so it sits between the photo
+  and the content without wrapping any child elements.
 */
 
 .hero {
@@ -48,6 +49,21 @@
   background-repeat: no-repeat;
   padding: var(--space-24) 0 var(--space-20);
   overflow: hidden;
+}
+
+/* Purple-tinted overlay — light tint (~27%) to subtly warm the photograph */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Brand-purple tint at ~27% opacity — visible but lets the photo show through */
+  background: linear-gradient(
+    135deg,
+    rgba(30, 5, 55, 0.28) 0%,
+    rgba(60, 11, 102, 0.24) 60%,
+    rgba(30, 5, 55, 0.27) 100%
+  );
+  z-index: 0;
 }
 
 /* ── Decorative accent circles ───────────────────────────────────────────── */
@@ -100,7 +116,7 @@
 
 .heroContent {
   position: relative;
-  z-index: 1;
+  z-index: 2;          /* sits above the ::before overlay */
   max-width: 760px;
   min-width: 0;
 }

@@ -1,7 +1,10 @@
-import { Target, Eye, BookOpen, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Target, Eye, BookOpen, Sparkles, ArrowRight, MessageCircle } from 'lucide-react';
 import Card from '@/components/ui/Card';
+import Button from '@/components/ui/Button';
 import useScrollReveal from '@/hooks/useScrollReveal';
 import useSEO, { BASE_URL } from '@/hooks/useSEO';
+import { ROUTES } from '@/constants/routes';
 import styles from './AboutPage.module.css';
 
 /**
@@ -108,6 +111,25 @@ function AboutPage() {
               child&apos;s learning needs, with encouragement and purposeful practice built into the
               process.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Next-step links ────────────────────────────────────────────── */}
+      <section className={styles.nextSteps} data-reveal>
+        <div className="container">
+          <div className={styles.nextStepsInner}>
+            <p className={styles.nextStepsLabel}>Ready to find out more?</p>
+            <div className={styles.nextStepsActions}>
+              <Button as={Link} to={ROUTES.PROGRAMMES} variant="secondary" size="md">
+                <ArrowRight size={16} aria-hidden="true" />
+                Explore Our Programmes
+              </Button>
+              <Button as={Link} to={ROUTES.REGISTER} variant="primary" size="md">
+                <MessageCircle size={16} aria-hidden="true" />
+                Enquire About Lessons
+              </Button>
+            </div>
           </div>
         </div>
       </section>

@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom';
 import { Mail, MessageCircle, Video, Headset, Facebook, Instagram } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import useScrollReveal from '@/hooks/useScrollReveal';
 import useSEO, { BASE_URL } from '@/hooks/useSEO';
 import { BRAND } from '@/constants/brand';
+import { ROUTES } from '@/constants/routes';
 import styles from './ContactPage.module.css';
 
 /**
@@ -149,6 +151,14 @@ function ContactPage() {
             <p className={styles.guidanceText}>
               Please contact us to enquire about available subjects, tutor matching and lesson arrangements.
             </p>
+          </div>
+
+          {/* Internal link — direct path to the enquiry form ──────────── */}
+          <div className={styles.enquiryCta} data-reveal>
+            <Button as={Link} to={ROUTES.REGISTER} variant="primary" size="lg">
+              <MessageCircle size={18} aria-hidden="true" />
+              Submit an Enquiry
+            </Button>
           </div>
         </div>
       </section>

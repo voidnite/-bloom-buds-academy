@@ -368,3 +368,10 @@ button.emailButton:hover {
     transform: none;
   }
 }
+
+/* ─── Enquiry CTA — internal link to /register ─────────────────────────────── */
+.enquiryCta {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-8) 0 var(--space-4);
+}

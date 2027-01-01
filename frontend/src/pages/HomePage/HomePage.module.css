@@ -51,17 +51,16 @@
   overflow: hidden;
 }
 
-/* Purple-tinted overlay — light tint (~27%) to subtly warm the photograph */
+/* Purple-tinted overlay — rich brand-purple tint (~70%) */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  /* Brand-purple tint at ~27% opacity — visible but lets the photo show through */
   background: linear-gradient(
     135deg,
-    rgba(30, 5, 55, 0.28) 0%,
-    rgba(60, 11, 102, 0.24) 60%,
-    rgba(30, 5, 55, 0.27) 100%
+    rgba(30, 5, 55, 0.72) 0%,
+    rgba(60, 11, 102, 0.65) 60%,
+    rgba(30, 5, 55, 0.75) 100%
   );
   z-index: 0;
 }

@@ -1,5 +1,5 @@
 # Bloom Buds Academy — robots.txt
-# https://bloom-buds-academy.vercel.app/
+# https://www.bloombudsacademy.com.ng/
 #
 # Allow all legitimate search engine crawlers to index public pages.
 # The /admin/ path is explicitly disallowed to prevent private admin
@@ -15,4 +15,4 @@ Disallow: /admin/
 Disallow: /admin
 
 # Canonical sitemap location
-Sitemap: https://bloom-buds-academy.vercel.app/sitemap.xml
+Sitemap: https://www.bloombudsacademy.com.ng/sitemap.xml

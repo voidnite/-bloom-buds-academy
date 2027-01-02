@@ -10,7 +10,7 @@
  *     "@context": "https://schema.org",
  *     "@type": "WebPage",
  *     "name": "About Us",
- *     "url": "https://bloom-buds-academy.vercel.app/about"
+ *     "url": "https://www.bloombudsacademy.com.ng/about"
  *   }} />
  *
  * Multiple schemas on one page: pass an array and they are wrapped in a

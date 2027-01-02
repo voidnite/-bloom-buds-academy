@@ -10,12 +10,12 @@
  *   useSEO({
  *     title:       'About Us — Bloom Buds Academy',
  *     description: 'Learn about our mission…',
- *     canonical:   'https://bloom-buds-academy.vercel.app/about',
+ *     canonical:   'https://www.bloombudsacademy.com.ng/about',
  *     og: {
  *       title:       'About Us — Bloom Buds Academy',
  *       description: 'Learn about our mission…',
- *       url:         'https://bloom-buds-academy.vercel.app/about',
- *       image:       'https://bloom-buds-academy.vercel.app/images/bloom-buds-logo-transparent.png',
+ *       url:         'https://www.bloombudsacademy.com.ng/about',
+ *       image:       'https://www.bloombudsacademy.com.ng/images/bloom-buds-logo-transparent.png',
  *       type:        'website',          // default
  *     },
  *     noindex: false,                    // set true for 404 / private pages
@@ -29,7 +29,7 @@
 import { useEffect } from 'react';
 
 const SITE_NAME = 'Bloom Buds Academy';
-const BASE_URL  = 'https://bloom-buds-academy.vercel.app';
+const BASE_URL  = 'https://www.bloombudsacademy.com.ng';
 const OG_IMAGE  = `${BASE_URL}/images/bloom-buds-logo-transparent.png`;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

@@ -43,7 +43,7 @@ import { resolve }       from 'path';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const BASE_URL   = 'https://bloom-buds-academy.vercel.app';
+const BASE_URL   = 'https://www.bloombudsacademy.com.ng';
 const PAGE_SIZE  = 500;   // rows per paginated Range request
 const LOG_PREFIX = '[vite-plugin-sitemap]';
 
